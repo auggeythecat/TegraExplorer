@@ -25,6 +25,7 @@
 
 #include "colors.h"
 #include "../configuration.h"
+#include "../util/utils.h"
 
 #define     EPRINTF(text         ) gfx_printf("%k"text"%k\n", COLOR_RED,          COLOR_DEFAULT)
 #define EPRINTFARGS(text, args...) gfx_printf("%k"text"%k\n", COLOR_RED,    args, COLOR_DEFAULT)
