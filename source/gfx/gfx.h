@@ -95,7 +95,7 @@ void gfxConSetCol(u32 fgcol, int fillbg, u32 bgcol);
 void gfxConSetFontSize(u32 fontSize);
 void gfxConGetPos(u32 *x, u32 *y);
 void gfxConSetPos(u32 x, u32 y);
-void __attribute__((target("arm"))) gfxPutC(char c);
+void TE_TARGET_ARM gfxPutC(char c);
 void gfxPutS(const char *s);
 void gfxPutSSmall(const char *s);
 void gfxCPutS(u32 color, const char *s);

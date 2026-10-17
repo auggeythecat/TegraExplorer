@@ -105,7 +105,7 @@ static void _showErrors() {
     case PABT: drawError(TE_EXCEPTION_PREFETCH_ABORT); break;
     case DABT: drawError(TE_EXCEPTION_DATA_ABORT);     break;
     case  WDT: drawError(TE_EXCEPTION_WATCHDOG);       break;
-      default: drawError(TE_EXCEPTION_UNKNOWN);        break;
+    default  : drawError(TE_EXCEPTION_UNKNOWN);        break;
     }
 }
 

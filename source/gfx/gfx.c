@@ -276,8 +276,8 @@ void gfxBakeAtlas(const u32 fontSize) {
 gfxCtxt_t gfxCtxt;
 gfxCon_t gfxCon;
 
-extern gfxCtxt_t gfx_ctxt __attribute__((alias("gfxCtxt")));
-extern gfxCon_t  gfx_con  __attribute__((alias("gfxCon")));
+extern gfxCtxt_t gfx_ctxt TE_ALIAS("gfxCtxt");
+extern gfxCon_t  gfx_con  TE_ALIAS("gfxCon");
 
 static bool gfxConInitDone = false;
 
@@ -333,7 +333,7 @@ void gfxConSetPos(const u32 x, const u32 y) {
 }
 
 #if SDF_FONT
-void __attribute__((target("arm"))) gfxPutC(const char c) {
+void TE_TARGET_ARM gfxPutC(const char c) {
     if unlikely(c <= 31 || c >= 130) {
         if (c == '\n') {
             gfxCon.x = 0;
@@ -539,7 +539,7 @@ void gfxPrintF(const char *fmt, ...) {
     va_end(ap);
 }
 
-__attribute__((alias("gfxPrintF"))) void gfx_printf(const char *fmt, ...);
+TE_ALIAS("gfxPrintF") void gfx_printf(const char *fmt, ...);
 
 void gfxSetPixel(const u32 x, const u32 y, const u32 color) {
     gfxCtxt.fb[x + y * gfxCtxt.stride] = color;
