@@ -57,6 +57,9 @@ typedef struct _teError_t {
 #define E_RETURN_ERROR_UNLESS(expr, error) { if (                 (expr) )                      {  E_RETURN(error); } }
 #define   E_SHOW_ERROR_UNLESS(expr, error) { if (                 (expr) )                      { drawError(error); } }
 
+#define         E_SHOW_UNLESS_THEN_GOTO(expr,        label) { if ( const error e = (expr); E_IS_FAILURE(error) ) { drawError(error); goto label; } }
+#define   E_SHOW_ERROR_UNLESS_THEN_GOTO(expr, error, label) { if (                 (expr) )                      { drawError(error); goto label; } }
+
 #define         E_SHOW_UNLESS_ABORT(expr       ) {         E_SHOW_UNLESS(expr       ); powerOff(); }
 #define       E_RETURN_UNLESS_ABORT(expr       ) {       E_RETURN_UNLESS(expr       ); powerOff(); }
 

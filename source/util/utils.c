@@ -23,6 +23,7 @@
 #include <storage/sd.h>
 #include <utils/util.h>
 
+#include "error.h"
 #include "../gfx/gfx.h"
 
 
@@ -59,15 +60,9 @@ void launchPayload(const char* path) {
 
     u32 size = 0;
     void *buf = sd_file_read(path, &size);
-    if (!buf) {
-        EPRINTFARGS("Payload file is missing!\n(%s)", path);
-        goto out;
-    }
 
-    if (size > 0x30000) {
-        EPRINTF("Payload is too big!");
-        goto out;
-    }
+    E_SHOW_ERROR_UNLESS_THEN_GOTO(buf,            TE_ERROR_GENERAL_PAYLOAD_NOT_FOUND, out);
+    E_SHOW_ERROR_UNLESS_THEN_GOTO(size > 0x30000, TE_ERROR_GENERAL_PAYLOAD_TOO_LARGE, out);
 
     sd_end();
 
@@ -82,4 +77,12 @@ void launchPayload(const char* path) {
 
     out:
         sd_unmount();
+}
+
+void launchHekate() {
+    launchPayload(HEKATE_PAYLOAD_PATH);
+}
+
+void launchAtmosphere() {
+    launchPayload(AMS_PAYLOAD_PATH);
 }

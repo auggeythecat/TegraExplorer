@@ -19,11 +19,31 @@
 #ifndef _UTILS_H
 #define _UTILS_H
 
+#define AMS_PAYLOAD_PATH    "sd:/atmosphere/reboot_payload.bin"
+#define HEKATE_PAYLOAD_PATH "sd:/bootloader/update.bin"
+
 void powerOff();
 void rebootRCM();
 void rebootFuseBypass();
 void rebootOFW();
 
 void launchPayload(const char* path);
+void launchHekate();
+void launchAtmosphere();
+
+#define TE_UNREACHABLE  __builtin_unreachable();
+#define TE_NORETURN     __attribute__((noreturn))
+
+#define TE_OPTIMIZE_O3  __attribute__((optimize("O3")))
+#define TE_OPTIMIZE_O2  __attribute__((optimize("O2")))
+#define TE_OPTIMIZE_O1  __attribute__((optimize("O1")))
+#define TE_OPTIMIZE_O0  __attribute__((optimize("O0")))
+#define TE_OPTIMIZE_Os  __attribute__((optimize("Os")))
+#define TE_OPTIMIZE_Oz  __attribute__((optimize("Oz")))
+
+#define TE_TARGET_ARM   __attribute__((target("arm")))
+#define TE_TARGET_THUMB __attribute__((target("thumb")))
+
+#define TE_ALIAS(name) __attribute__((alias(name)))
 
 #endif //_UTILS_H
