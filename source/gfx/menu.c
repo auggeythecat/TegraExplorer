@@ -27,6 +27,7 @@
 #include "../util/error.h"
 #include "../util/hid.h"
 #include "../util/utils.h"
+#include "../util/sPrintF.h"
 
 #if USE_VIC
 #include <display/vic.h>
@@ -126,7 +127,7 @@ static void _printHeader() {
     const u16 currentPage  = (m->cursorIndex / itemsPerPage) + 1;
 
     char temp[40];
-    s_printf(temp, " Page %d / %d | %d entries", currentPage, totalPages, m->count);
+    sPrintF(temp, " Page %d / %d | %d entries", currentPage, totalPages, m->count);
     gfxConSetPos(SCREEN_WIDTH - (strlen(temp) * gfxCon.fntsz), 0);
     gfxPrintF(temp);
 }

@@ -842,9 +842,9 @@ static void addquoted (lua_State *L, luaL_Buffer *b, int arg) {
     else if (*s == '\0' || iscntrl(uchar(*s))) {
       char buff[10];
       if (!isdigit(uchar(*(s+1))))
-        s_printf(buff, "\\%d", (int)uchar(*s));
+        sPrintF(buff, "\\%d", (int)uchar(*s));
       else
-        s_printf(buff, "\\%03d", (int)uchar(*s));
+        sPrintF(buff, "\\%03d", (int)uchar(*s));
       luaL_addstring(b, buff);
     }
     else
@@ -911,7 +911,7 @@ static int str_format (lua_State *L) {
       strfrmt = scanformat(L, strfrmt, form);
       switch (*strfrmt++) {
         case 'c': {
-          s_printf(buff, form, luaL_checkint(L, arg));
+          sPrintF(buff, form, luaL_checkint(L, arg));
           nb = strlen(buff);
           break;
         }
@@ -922,7 +922,7 @@ static int str_format (lua_State *L) {
           luaL_argcheck(L, -1 < diff && diff < 1, arg,
                         "not a number in proper range");
           addlenmod(form, LUA_INTFRMLEN);
-          s_printf(buff, form, ni);
+          sPrintF(buff, form, ni);
           nb = strlen(buff);
           break;
         }
@@ -933,7 +933,7 @@ static int str_format (lua_State *L) {
           luaL_argcheck(L, -1 < diff && diff < 1, arg,
                         "not a non-negative number in proper range");
           addlenmod(form, LUA_INTFRMLEN);
-          s_printf(buff, form, ni);
+          sPrintF(buff, form, ni);
           nb = strlen(buff);
           break;
         }
@@ -943,7 +943,7 @@ static int str_format (lua_State *L) {
 #endif
         case 'g': case 'G': {
           addlenmod(form, LUA_FLTFRMLEN);
-          s_printf(buff, form, (LUA_FLTFRM_T)luaL_checknumber(L, arg));
+          sPrintF(buff, form, (LUA_FLTFRM_T)luaL_checknumber(L, arg));
           nb = strlen(buff);
           break;
         }
@@ -961,7 +961,7 @@ static int str_format (lua_State *L) {
             break;
           }
           else {
-            s_printf(buff, form, s);
+            sPrintF(buff, form, s);
             nb = strlen(buff);
             lua_pop(L, 1);  /* remove result from 'luaL_tolstring' */
             break;
