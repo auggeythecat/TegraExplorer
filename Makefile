@@ -50,6 +50,9 @@ OBJS += joycon touch btn hid
 # Disk and filesystem
 OBJS += ff ffsystem ffunicode diskio nx_emmc_bis ramdisk emmc sdmmc sdmmc_driver sd
 
+# Key derivation
+OBJS += biskey
+
 # Math and utils
 OBJS += utils sPrintF math vector unlzma_tiny util error
 
@@ -78,7 +81,7 @@ CUSTOMDEFINES += -DGFX_INC=$(GFX_INC) -DFFCFG_INC=$(FFCFG_INC)
 WARNINGS := -Wall -Wextra -Wno-implicit-fallthrough -Wno-missing-braces -Wno-missing-field-initializers -Wno-unused-parameter
 
 ARCH   := -march=armv4t -mtune=arm7tdmi-s -mthumb -mthumb-interwork
-CFLAGS  = $(ARCH) -Os -g -gdwarf-4 -nostdlib -ffunction-sections -fdata-sections -fomit-frame-pointer -std=gnu11 $(CUSTOMDEFINES) $(WARNINGS)
+CFLAGS  = $(ARCH) -Os -g -nostdlib -ffunction-sections -fdata-sections -fomit-frame-pointer -std=gnu11 $(CUSTOMDEFINES) $(WARNINGS)
 LDFLAGS = $(ARCH) -nostartfiles -lgcc -Wl,--nmagic,--gc-sections,-Map=$(BUILDDIR)/output.map -Xlinker --defsym=IPL_LOAD_ADDR=$(IPL_LOAD_ADDR)
 
 ################################################################################
