@@ -46,4 +46,15 @@ void launchAtmosphere();
 
 #define TE_ALIAS(name) __attribute__((alias(name)))
 
+#define TE_VALUE_TO_STRING(x) (#x)
+#define TE_MACRO_VALUE(x)     (TE_VALUE_TO_STRING(x))
+
+#define TE_STATIC_ASSERT(x, error) (_Static_assert((x), error))
+
+#define TE_SIZE_OF(x)        (sizeof(x))
+#define TE_SIZE_OF_CHAR(c)   (TE_SIZE_OF(c)>>2)
+#define TE_SIZE_OF_STRING(s) (TE_SIZE_OF(s)-1)
+
+#define TE_BUILTIN_CLZ(x) (__builtin_clz(x))
+#define TE_BUILTIN_CTZ(x) (__builtin_ctz(x))
 #endif //_UTILS_H
