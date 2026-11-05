@@ -90,16 +90,18 @@ static void _displayInit() {
 # define EVP_            0x50564500
 # define EXCEPTION_MAGIC EVP_
 
+# define GET_EXCEPTION_MAGIC ((*(u32*)EXCEPTION_ENABLE_ADDRESS) & 0xFFFFFF00)
+# define GET_EXCEPTION_COUNT ((*(u32*)EXCEPTION_ENABLE_ADDRESS) & 0x000000FF)
+
 static void _showErrors() {
-    if ((*(vu32*)EXCEPTION_ENABLE_ADDRESS & 0xFFFFFF00) != EXCEPTION_MAGIC)
+    if (GET_EXCEPTION_MAGIC != EXCEPTION_MAGIC)
         return;
 
-    const u8 count = (*(u32*)EXCEPTION_ENABLE_ADDRESS & 0x000000FF);
-    if (count >= 10) {
+    if (GET_EXCEPTION_COUNT >= 10) {
         powerOff(); // TODO: attempt an IRAM mode?
     }
 
-    switch (*(vu32*)EXCEPTION_TYPE_ADDRESS) {
+    switch (*(u32*)EXCEPTION_TYPE_ADDRESS) {
     case  RST: drawError(TE_EXCEPTION_RESET);          break;
     case UNDF: drawError(TE_EXCEPTION_UNDEFINED);      break;
     case PABT: drawError(TE_EXCEPTION_PREFETCH_ABORT); break;
@@ -131,8 +133,8 @@ void iplMain() {
 
     pushTestMenu();
 
-    lua_State* luastate = lua_newstate(NULL, NULL);
-    luaL_openlibs(luastate);
+    // lua_State* luastate = lua_newstate(NULL, NULL);
+    // luaL_openlibs(luastate);
 
     while (true)
         renderMenuTop();
