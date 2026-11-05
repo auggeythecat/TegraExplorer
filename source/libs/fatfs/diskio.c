@@ -20,7 +20,7 @@
 /*-----------------------------------------------------------------------*/
 /* If a working storage control module is available, it should be        */
 /* attached to the FatFs via a glue function rather than modifying it.   */
-/* This is an example of glue functions to attach various exsisting      */
+/* This is an example of glue functions to attach various existing       */
 /* storage control modules to the FatFs module with a defined API.       */
 /*-----------------------------------------------------------------------*/
 
@@ -31,17 +31,17 @@
 #include <storage/nx_emmc_bis.h>
 #include <storage/ramdisk.h>
 
-static u32 sd_rsvd_sectors = 0;
-static u32 emmc_sectors    = 0;
-static u32 bis_sectors     = 0;
-static u32 emummc_sectors  = 0;
-static u32 ramdisk_sectors = 0;
+static u32 reservedSDSectors = 0;
+static u32 eMMCSectors       = 0;
+static u32 BISSectors        = 0;
+static u32 emuMMCSectors     = 0;
+static u32 ramDiskSectors    = 0;
 
 /*-----------------------------------------------------------------------*/
 /* Get Drive Status                                                      */
 /*-----------------------------------------------------------------------*/
 DSTATUS disk_status (
-    BYTE pdrv		/* Physical drive nmuber to identify the drive */
+    BYTE pdrv /* Physical drive number to identify the drive */
 )
 {
     (void)(pdrv);
@@ -52,10 +52,10 @@ DSTATUS disk_status (
 /* Initialize a Drive                                                    */
 /*-----------------------------------------------------------------------*/
 DSTATUS disk_initialize (
-    BYTE pdrv				/* Physical drive nmuber to identify the drive */
+    BYTE pdrv /* Physical drive number to identify the drive */
 )
 {
-    (void)(pdrv);
+    TE_UNUSED(pdrv);
     return 0;
 }
 
@@ -63,10 +63,10 @@ DSTATUS disk_initialize (
 /* Read Sector(s)                                                        */
 /*-----------------------------------------------------------------------*/
 DRESULT disk_read (
-    BYTE pdrv,		/* Physical drive number to identify the drive */
-    BYTE *buff,		/* Data buffer to store read data */
-    DWORD sector,	/* Start sector in LBA */
-    UINT count		/* Number of sectors to read */
+    BYTE pdrv,    /* Physical drive number to identify the drive */
+    BYTE *buff,   /* Data buffer to store read data */
+    DWORD sector, /* Start sector in LBA */
+    UINT count    /* Number of sectors to read */
 )
 {
     switch (pdrv) {
@@ -88,10 +88,10 @@ DRESULT disk_read (
 /* Write Sector(s)                                                       */
 /*-----------------------------------------------------------------------*/
 DRESULT disk_write (
-    BYTE pdrv,			/* Physical drive nmuber to identify the drive */
-    const BYTE *buff,	/* Data to be written */
-    DWORD sector,		/* Start sector in LBA */
-    UINT count			/* Number of sectors to write */
+    BYTE pdrv,        /* Physical drive number to identify the drive */
+    const BYTE *buff, /* Data to be written */
+    DWORD sector,     /* Start sector in LBA */
+    UINT count        /* Number of sectors to write */
 )
 {
     switch (pdrv) {
@@ -113,9 +113,9 @@ DRESULT disk_write (
 /* Miscellaneous Functions                                               */
 /*-----------------------------------------------------------------------*/
 DRESULT disk_ioctl (
-    BYTE pdrv,		/* Physical drive nmuber (0..) */
-    BYTE cmd,		/* Control code */
-    void *buff		/* Buffer to send/receive control data */
+    BYTE pdrv, /* Physical drive number (0..) */
+    BYTE cmd,  /* Control code */
+    void *buff /* Buffer to send/receive control data */
 )
 {
     DWORD *buf = (DWORD *)buff;
@@ -124,7 +124,7 @@ DRESULT disk_ioctl (
     case DRIVE_SD:
         switch (cmd) {
         case GET_SECTOR_COUNT:
-            *buf = sd_storage.sec_cnt - sd_rsvd_sectors;
+            *buf = sd_storage.sec_cnt - reservedSDSectors;
             break;
         case GET_BLOCK_SIZE:
             *buf = 32768;
@@ -135,7 +135,7 @@ DRESULT disk_ioctl (
     case DRIVE_EMMC:
         switch (cmd) {
         case GET_SECTOR_COUNT:
-            *buf = emmc_sectors;
+            *buf = eMMCSectors;
             break;
         case GET_BLOCK_SIZE:
             *buf = 16384;
@@ -146,7 +146,7 @@ DRESULT disk_ioctl (
     case DRIVE_RAM:
         switch (cmd) {
         case GET_SECTOR_COUNT:
-            *buf = ramdisk_sectors;
+            *buf = ramDiskSectors;
             break;
         case GET_BLOCK_SIZE:
             *buf = 2048; // Align to 1MB.
@@ -157,7 +157,7 @@ DRESULT disk_ioctl (
     case DRIVE_BIS:
         switch (cmd) {
         case GET_SECTOR_COUNT:
-            *buf = bis_sectors;
+            *buf = BISSectors;
             break;
         case GET_BLOCK_SIZE:
             *buf = 32768; // Align to 16MB.
@@ -168,7 +168,7 @@ DRESULT disk_ioctl (
     case DRIVE_EMU:
         switch (cmd) {
         case GET_SECTOR_COUNT:
-            *buf = emummc_sectors;
+            *buf = emuMMCSectors;
             break;
         case GET_BLOCK_SIZE:
                 *buf = 16384; // Align to 8MB (With BOOT0/1 data will be at 16MB BU).
@@ -192,9 +192,9 @@ DRESULT disk_ioctl (
 }
 
 DRESULT disk_set_info (
-    BYTE pdrv,		/* Physical drive nmuber (0..) */
-    BYTE cmd,		/* Control code */
-    void *buff		/* Buffer to send/receive control data */
+    BYTE pdrv, /* Physical drive number (0..) */
+    BYTE cmd,  /* Control code */
+    void *buff /* Buffer to send/receive control data */
 )
 {
     DWORD *buf = (DWORD *)buff;
@@ -202,23 +202,23 @@ DRESULT disk_set_info (
     if (cmd == SET_SECTOR_COUNT) {
         switch (pdrv) {
         case DRIVE_SD:
-            sd_rsvd_sectors = *buf;
+            reservedSDSectors = *buf;
             break;
 
         case DRIVE_EMMC:
-            emmc_sectors = *buf;
+            eMMCSectors = *buf;
             break;
 
         case DRIVE_RAM:
-            ramdisk_sectors = *buf;
+            ramDiskSectors = *buf;
             break;
 
         case DRIVE_BIS:
-            bis_sectors = *buf;
+            BISSectors = *buf;
             break;
 
         case DRIVE_EMU:
-            emummc_sectors = *buf;
+            emuMMCSectors = *buf;
             break;
         }
     }
