@@ -20,5 +20,8 @@ tools/tinyLZMA/tinyLZMA
 # The payload binary in C includable form. Maybe #embed later?
 loader/payload.h
 
+# The Atmosphere keygen binary after being bin2c'd
+source/keys/TSECKeygen.h
+
 # Linker maps
 *.map

@@ -26,6 +26,9 @@ DECOMPINC := -I./$(DECOMPDIR)
 CONFIGFIL := $(SOURCEDIR)/configuration.h
 CONFIGINC := -include ./$(CONFIGFIL)
 
+KEYGENDIR := $(SOURCEDIR)/keys
+KEYGENBIN := TSECKeygen
+
 LDRDIR    := $(wildcard loader)
 TOOLSLZMA := $(wildcard tools/tinyLZMA)
 TOOLSB2C  := $(wildcard tools/bin2c)
@@ -50,6 +53,9 @@ OBJS += joycon touch btn hid
 # Disk and filesystem
 OBJS += ff ffsystem ffunicode diskio nx_emmc_bis ramdisk emmc sdmmc sdmmc_driver sd
 
+# Key derivation
+OBJS += keyCommon t210Keys t210B01Keys
+
 # Math and utils
 OBJS += utils sPrintF math vector unlzma_tiny util error
 
@@ -61,6 +67,8 @@ OBJS += lauxlib lbaselib lbitlib lcorolib loadlib lstrlib ltablib ldblib
 
 OBJS := $(addsuffix .o, $(OBJS))
 OBJS := $(addprefix $(BUILDDIR)/$(TARGET)/, $(OBJS))
+
+PREBUILD = TSECKeygen
 
 GFX_INC   := '"../$(SOURCEDIR)/gfx/gfx.h"'
 FFCFG_INC := '"../$(SOURCEDIR)/libs/fatfs/ffconf.h"'
@@ -83,7 +91,7 @@ LDFLAGS = $(ARCH) -nostartfiles -lgcc -Wl,--nmagic,--gc-sections,-Map=$(BUILDDIR
 
 ################################################################################
 
-.PHONY: all clean $(LDRDIR) $(TOOLS)
+.PHONY: all clean preBuild $(LDRDIR) $(TOOLS) $(PREBUILD)
 
 all: $(OUTPUTDIR)/$(TARGET)Big.bin $(LDRDIR)
 	@echo "--------------------------------------"
@@ -100,6 +108,9 @@ all: $(OUTPUTDIR)/$(TARGET)Big.bin $(LDRDIR)
 clean:
 	@rm -rf $(BUILDDIR)
 	@rm -rf $(OUTPUTDIR)
+
+	@rm $(KEYGENDIR)/$(KEYGENBIN).h
+
 	@$(MAKE) --no-print-directory -C $(LDRDIR) $(MAKECMDGOALS) -$(MAKEFLAGS)
 
 $(LDRDIR): $(OUTPUTDIR)/$(TARGET)Big.bin $(TOOLS)
@@ -115,6 +126,13 @@ $(TOOLS):
 $(OUTPUTDIR)/$(TARGET)Big.bin: $(BUILDDIR)/$(TARGET)/$(TARGET).elf
 	@mkdir -p "$(@D)"
 	$(OBJCOPY) -S -O binary $< $@
+
+preBuild: $(PREBUILD)
+
+TSECKeygen: $(TOOLS)
+	@$(TOOLSB2C)/bin2c $(KEYGENDIR)/$(KEYGENBIN) > $(KEYGENDIR)/$(KEYGENBIN).h
+
+$(OBJS): | preBuild
 
 $(BUILDDIR)/$(TARGET)/$(TARGET).elf: $(OBJS)
 	$(CC) $(LDFLAGS) -T $(SOURCEDIR)/link.ld $^ -o $@

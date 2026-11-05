@@ -253,6 +253,8 @@ typedef struct _teError_t {
 #define TE_ERROR_KEY_DERIVATION_MODULE      4 // Module 4, 0x04
 #define TE_ERROR_KEY_DERIVATION_MODULE_NAME "Key/Cryptography"
 // Offset relative to zero for where key derivation error definitions start.
+# define TE_ERROR_KEY_DERIVATION_FAILED_PRECONDITION TE_MAKE_ERROR(TE_ERROR_KEY_DERIVATION_MODULE, 1, COLOR_RED) // Module 5, Error code 1
+// Failed to validate preconditions. Most likely, an important key failed to derive. Note: I'll make this error more specific later.
 /* TODO */
 
 /* Lua errors */
