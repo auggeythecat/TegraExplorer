@@ -403,24 +403,11 @@ void gfxCPutS(const u32 color, const char *s) {
 }
 
 void gfxPutSLimit(const char *s, u32 charLimit) {
-    if (!s || gfxCon.mute)
+    if (!s || !gfxConInitDone || gfxCon.mute)
         return;
 
-    const u32 len = strlen(s);
-
-    if (charLimit > len) {
-        gfxPutS(s);
-        return;
-    }
-
-    if (len > charLimit)
-        charLimit -= 4;
-
-    for (u32 i = 0; i < MIN(len, charLimit); i++)
-        gfxPutC(s[i]);
-
-    if (len > charLimit + 4)
-        gfxPutS("... ");
+    for (u32 i = 0; *s && i < charLimit; s++, i++)
+        gfxPutC(*s);
 }
 
 static void _gfxPutN(u32 v, const int base, const char fill, const int fcnt) {
