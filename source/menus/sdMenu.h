@@ -19,7 +19,27 @@
 #ifndef _SDMENU_H
 #define _SDMENU_H
 
-#include <utils/types.h>
+#include "../util/utils.h"
+
+// TODO: Decide on how I should format this.
+#define FILESIZE_POSTFIX_BYTE     "B" // or "B",   or "  B", or " B", or something else
+#define FILESIZE_POSTFIX_KILOBYTE "K" // or "KiB", or "KiB", or "KB", or something else
+#define FILESIZE_POSTFIX_MEGABYTE "M" // or "MiB", or "MiB", or "MB", or something else
+#define FILESIZE_POSTFIX_GIGABYTE "G" // or "GiB", or "GiB", or "GB", or something else
+
+#define SDMENU_WIDTH     (SCREEN_WIDTH / 2)
+#define SDMENU_MAX_CHARS (SDMENU_WIDTH / (gfxCon.fntsz))
+
+#define SDMENU_FILENAME_PREFIX  ("|")
+#define SDMENU_FILESIZE_POSTFIX ("|")
+
+#define SDMENU_FILENAME_LENGTH(x)  (TE_SIZE_OF_STRING(SDMENU_FILENAME_PREFIX) + TE_SIZE_OF(char) + strlen(x))
+#define SDMENU_FILENAME_MAX_LENGTH (SDMENU_MAX_CHARS - SDMENU_FILESIZE_MAX_LENGTH)
+
+#define SDMENU_FILESIZE_LENGTH(x)  (log10Approximation(x) + TE_SIZE_OF_STRING(FILESIZE_POSTFIX_GIGABYTE) + TE_SIZE_OF_CHAR(SDMENU_FILESIZE_POSTFIX))
+#define SDMENU_FILESIZE_MAX_LENGTH (TE_SIZE_OF_CHAR(' ') + TE_SIZE_OF_STRING("1024") + TE_SIZE_OF_STRING(FILESIZE_POSTFIX_GIGABYTE) + TE_SIZE_OF_STRING(SDMENU_FILESIZE_POSTFIX))
+// TODO: Can 1000+ be displayed? ^
+
 
 void pushsdMenu(char* path);
 

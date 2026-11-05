@@ -29,14 +29,15 @@
 #include "../gfx/gfx.h"
 #include "../util/vector.h"
 #include "../util/utils.h"
+#include "../util/sPrintF.h"
 #include "../util/math.h"
 
-// TODO: Decide on how I should format this.
-static char fileSize[4] = {
-    'B', // or "B",   or "  B", or " B", or something else
-    'K', // or "KiB", or "KiB", or "KB", or something else
-    'M', // or "MiB", or "MiB", or "MB", or something else
-    'G', // or "GiB", or "GiB", or "GB", or something else
+
+const char* fileSizes[4] = {
+    FILESIZE_POSTFIX_BYTE    ,
+    FILESIZE_POSTFIX_KILOBYTE,
+    FILESIZE_POSTFIX_MEGABYTE,
+    FILESIZE_POSTFIX_GIGABYTE,
 };
 
 static vector_t _listDirs(const char* path) {
@@ -86,27 +87,46 @@ void pushsdMenu(char* path) {
     entries[i++] = ENT_HANDLER(COLOR_LIGHT_GREY, "Special function button", powerOff);
 
     for (u32 j = 0; j < vecGetCount(files); i++, j++) {
-        bool isDir = files[j].fattrib & AM_DIR;
-        char fullPath[FF_MAX_LFN + 10]; // I think sd:/ wouldn't be counted, so I'm just going to add 10 to be safe.
-        s_printf(fullPath, "%s/%s", path, files[j].fname);
+        const bool isDir = files[j].fattrib & AM_DIR ? true : false;
+        char fullPath[FF_MAX_LFN + 10]; // I think sd:/ wouldn't be counted, but I'm just going to add 10 to be safe.
+        sPrintF(fullPath, "%s%s/", path, files[j].fname);
 
-        char caption[128];
-        const u32 numLength = log10Approximation(files[j].fsize);
+        // TODO: unsafe!
+        char* caption = malloc(SCREEN_WIDTH / gfxCon.fntsz);
+        if (isDir) {
+            sPrintF(caption, "%c%c%s", '|', GFX_CHAR_FOLDER, files[j].fname);
+            if (strlen(caption) >= SDMENU_MAX_CHARS-SDMENU_FILESIZE_MAX_LENGTH) {
+                caption[SDMENU_MAX_CHARS-SDMENU_FILESIZE_MAX_LENGTH-3] = '.';
+                caption[SDMENU_MAX_CHARS-SDMENU_FILESIZE_MAX_LENGTH-2] = '.';
+                caption[SDMENU_MAX_CHARS-SDMENU_FILESIZE_MAX_LENGTH-1] = '.';
+                caption[SDMENU_MAX_CHARS-SDMENU_FILESIZE_MAX_LENGTH-0] = '\0';
+            }
+            entries[i] = ENT_HANDLER_EX(COLOR_GREEN, caption, CAST_HANDLER(pushsdMenu), fullPath);
+        } else {
+            char fileNameBuf[256];
+            sPrintF(fileNameBuf, "%c%c%s", '|', GFX_CHAR_FILE, files[j].fname);
 
-        s_printf(caption,
-            isDir ? "%c|%s" : "%c|%s %d%c",
-            isDir ? GFX_CHAR_FOLDER : GFX_CHAR_FILE,
-            isDir ? path : path,
-            isDir ? : (s32)(files[j].fsize / uintPow(10, numLength - 1)),
-            isDir ? : fileSize[numLength / 3]
-        );
+            if (strlen(fileNameBuf) >= SDMENU_MAX_CHARS-SDMENU_FILESIZE_MAX_LENGTH) {
+                fileNameBuf[SDMENU_MAX_CHARS-SDMENU_FILESIZE_MAX_LENGTH-3] = '.';
+                fileNameBuf[SDMENU_MAX_CHARS-SDMENU_FILESIZE_MAX_LENGTH-2] = '.';
+                fileNameBuf[SDMENU_MAX_CHARS-SDMENU_FILESIZE_MAX_LENGTH-1] = '.';
+                fileNameBuf[SDMENU_MAX_CHARS-SDMENU_FILESIZE_MAX_LENGTH-0] = '\0';
+            }
 
-        entries[i] = ENT_HANDLER_EX(
-            isDir ? COLOR_GREEN : COLOR_BLUE,
-            caption,
-            isDir ? CAST_HANDLER(pushsdMenu) : CAST_HANDLER(powerOff), // TODO:
-            fullPath
-        );
+            const u32 numLength = log10Approximation(files[j].fsize);
+            const u32 fileSize = (s32)(files[j].fsize / uintPow(10, numLength));
+
+            // x / (10^log_10(x))
+
+            char fileSizeBuf[SDMENU_FILESIZE_MAX_LENGTH];
+
+            sPrintF(fileSizeBuf, "%d%s%c", fileSize, fileSizes[numLength / 3], '|');
+
+            sPrintF(caption, "%*.s %* s", SDMENU_FILENAME_MAX_LENGTH, fileNameBuf, SDMENU_FILESIZE_MAX_LENGTH-1, fileSizeBuf);
+
+            entries[i] = ENT_HANDLER_EX(COLOR_BLUE, caption, CAST_HANDLER(powerOff), fullPath);
+            entries[i].captionStatic = false;
+        }
     }
 
     entries[i] = ENT_END();
@@ -117,7 +137,7 @@ void pushsdMenu(char* path) {
         .count       = i,
         .cursorIndex = 1,
         .x     = 0,    .y = 0,
-        .w     = SCREEN_WIDTH,
+        .w     = SDMENU_WIDTH,
         .h     = SCREEN_HEIGHT,
 
         .isOverlay   = false,
