@@ -156,22 +156,22 @@ excp_reset:
     B exceptionReset
 
 exceptionReset:
-    LDR R0, =EXCEPTION_ENABLE_ADDRESS
-    LDR R1, [R0]
-    ADD R1, R1, #0x01
-    AND R1, R1, #0xFF
-    LDR R2, =EXCEPTION_MAGIC
-    ORR R1, R1, R2
-    STR R1, [R0]
-    LDR R0, = EXCEPTION_LR_ADDRESS
-    MOV R1, LR
-    STR R1, [R0]
-    LDR R0, =__bssStart
-    EOR R1, R1, R1
-    LDR R2, =__bssEnd
-    SUB R2, R2, R0
-    BL memset
-    B _irqSetup
+    LDR R0, =EXCEPTION_ENABLE_ADDRESS /* Load the canary address.                                        */
+    LDR R1, [R0]                      /* Load current canary token.                                      */
+    ADD R1, R1, #0x01                 /* Add one to the low byte.                                        */
+    AND R1, R1, #0xFF                 /* Ensure only the low byte is present.                            */
+    LDR R2, =EXCEPTION_MAGIC          /* Load canary magic.                                              */
+    ORR R1, R1, R2                    /* Set the low byte of the canary magic to the count.              */
+    STR R1, [R0]                      /* Store canary token with the count back to the address.          */
+    LDR R0, =EXCEPTION_LR_ADDRESS     /* Load exception link register address.                           */
+    MOV R1, LR                        /* Copy the current link register.                                 */
+    STR R1, [R0]                      /* Store copied link register into the desinated storage location. */
+    LDR R0, =__bssStart               /* Load the start of the bss.                                      */
+    EOR R1, R1, R1                    /* Zero out R1.                                                    */
+    LDR R2, =__bssEnd                 /* Load the end of the bss.                                        */
+    SUB R2, R2, R0                    /* Find the bss size, and load it into R0.                         */
+    BL memset                         /* memset all of bss to zero.                                      */
+    B _irqSetup                       /* Setup irqs again and reload.                                    */
 
 _resetHandler:
 	LDR R0, =EXCEPTION_TYPE_ADDRESS
