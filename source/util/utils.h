@@ -22,6 +22,12 @@
 #define AMS_PAYLOAD_PATH    "sd:/atmosphere/reboot_payload.bin"
 #define HEKATE_PAYLOAD_PATH "sd:/bootloader/update.bin"
 
+#define IS_ERISTA() (hw_get_chip_id() == GP_HIDREV_MAJOR_T210   )
+#define IS_MARIKO() (hw_get_chip_id() == GP_HIDREV_MAJOR_T210B01)
+
+#define IS_PROD() (fuse_read_hw_state() == FUSE_NX_HW_STATE_PROD)
+#define  IS_DEV() (fuse_read_hw_state() == FUSE_NX_HW_STATE_DEV )
+
 void powerOff();
 void rebootRCM();
 void rebootFuseBypass();
