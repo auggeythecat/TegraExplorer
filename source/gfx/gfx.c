@@ -144,12 +144,11 @@ static const u8 _font[NUM_CHARS][FONT_SIZE] = {
 // computation then I want. It's likely just not a good solution.
 //
 // 2. scale up the bitmap font, then make the sdf out of the scaled up
-// version. Looking into it, there are many algorithms that will scale
-// up an 8x8 bitmap font, so there's the hard part gone. EPX, Scale2x,
-// HQ2x, etc, appear that they would be able to help. The theory is as
-// follows: by scaling up the font to 16x16 or maybe even 32x32(?) it
-// would have much sharper and detailed corners that the sdf would have
-// a better time, 'grabbing on to', (sorry if this doesn't make sense).
+// version. Looking into it, it is trivial to scale up an 8x8 bitmap
+// font, so there's the hard part gone. The theory is as follows:
+// by scaling up the font to 16x16 or maybe even 32x32(?) it would have
+// much sharper and detailed corners that the sdf would have a better
+// time, 'grabbing on to', (sorry if this doesn't make any sense).
 //
 // 3. I could force the bitmap font (or even maybe even the generation?)
 // to 'respect' corners more. I could try to make more pronounced corners
@@ -210,11 +209,10 @@ static u8* _gfxGetAtlas(const u32 size) {
 	}
 
 	if (atlasCount < MAX_ATLASES) {
-	    // Will I ever find a good name for this variable?
-		const u32 muhBytes  = NUM_CHARS * (size*size);
+		const u32 atlasSize = NUM_CHARS * (size*size);
 
 		u8* startPtr  = (u8*)atlasPointer;
-		atlasPointer += (muhBytes + 3) & ~3;
+		atlasPointer += (atlasSize + 3) & ~3;
 
 		atlases[atlasCount++] = (sdfAtlas_t) { .size = size, .data = startPtr };
 		return startPtr;
