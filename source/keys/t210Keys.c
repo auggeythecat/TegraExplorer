@@ -18,4 +18,11 @@
 
 #include "t210Keys.h"
 
+#define KEY_STRUCT t210Keys
+#include "keyCommon.h"
+
 t210Keys_t t210Keys = {};
+
+/* TODO: */
+
+#undef KEY_STRUCT

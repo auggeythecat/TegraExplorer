@@ -23,7 +23,7 @@
 #include <utils/types.h>
 
 typedef struct _t210Keys_t {
-
+   /* TODO: */
 } t210Keys_t;
 
 #endif //_T210KEYS_H

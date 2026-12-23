@@ -20,7 +20,7 @@
 #define _T210B01KEYS_H
 
 typedef struct _t210B01Keys_t {
-    /* ... */
+    /* TODO: */
 } t210B01Keys_t;
 
 #endif //_T210B01KEYS_H
