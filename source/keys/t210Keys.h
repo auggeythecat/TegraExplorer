@@ -23,7 +23,61 @@
 #include <utils/types.h>
 
 typedef struct _t210Keys_t {
-   /* TODO: */
+    union {
+        struct {
+            u8 bisTweak00[SE_KEY_128_SIZE];
+            u8 bisCrypt00[SE_KEY_128_SIZE];
+        };
+
+        u8 bis00[SE_KEY_256_SIZE];
+    };
+
+    union {
+        struct {
+            u8 bisTweak01[SE_KEY_128_SIZE];
+            u8 bisCrypt01[SE_KEY_128_SIZE];
+        };
+
+        u8 bis01[SE_KEY_256_SIZE];
+    };
+
+    union {
+        struct {
+            u8 bisTweak02[SE_KEY_128_SIZE];
+            u8 bisCrypt02[SE_KEY_128_SIZE];
+        };
+
+        u8 bis02[SE_KEY_256_SIZE];
+    };
+
+    union {
+        struct {
+            u8 bisTweak03[SE_KEY_128_SIZE];
+            u8 bisCrypt03[SE_KEY_128_SIZE];
+        };
+
+        u8 bis03[SE_KEY_256_SIZE];
+    };
+
+    u8 device00[SE_KEY_128_SIZE];
+    u8 master00[SE_KEY_128_SIZE];
+
+    // Note: this doesn't specify the prod or dev version,
+    // since it will only need one of those in any case. Not both.
+    u8 tsecroot[SE_KEY_128_SIZE];
 } t210Keys_t;
+
+void t210Derive_tsecroot();
+
+void t210Derive_master00();
+void t210Derive_device00();
+void t210Derive_bis00();
+void t210Derive_bis01();
+void t210Derive_bis02();
+void t210Derive_bis03();
+
+#define KEYSLOT_TSEC_ROOT  13
+#define KEYSLOT_MASTER_KEK 13
+#define KEYSLOT_MASTER     13
 
 #endif //_T210KEYS_H

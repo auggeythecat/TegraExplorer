@@ -31,7 +31,8 @@
 extern t210Keys_t    t210Keys;
 extern t210B01Keys_t t210B01Keys;
 
-#define DERIVE_KEY(keyName) (IS_ERISTA() ? t210DeriveKey_##key() : t210B01DeriveKey_##key())
+#define DERIVE_KEY(keyName)     (IS_ERISTA() ? t210DeriveKey_##key() : t210B01DeriveKey_##key())
+#define GET_SHARED_KEY(keyName) (IS_ERISTA() ? t210Keys.keyName      : t210B01Keys.keyName     )
 
 bool validateKey(const u8* key);
 
