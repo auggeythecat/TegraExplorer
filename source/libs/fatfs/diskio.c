@@ -31,6 +31,8 @@
 #include <storage/nx_emmc_bis.h>
 #include <storage/ramdisk.h>
 
+#include "../../util/utils.h"
+
 static u32 reservedSDSectors = 0;
 static u32 eMMCSectors       = 0;
 static u32 BISSectors        = 0;
@@ -44,7 +46,7 @@ DSTATUS disk_status (
     BYTE pdrv /* Physical drive number to identify the drive */
 )
 {
-    (void)(pdrv);
+    TE_UNUSED(pdrv);
     return 0;
 }
 

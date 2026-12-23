@@ -37,6 +37,8 @@ void launchPayload(const char* path);
 void launchHekate();
 void launchAtmosphere();
 
+#define TE_UNUSED(x) (void)(x)
+
 #define TE_UNREACHABLE  __builtin_unreachable();
 #define TE_NORETURN     __attribute__((noreturn))
 
