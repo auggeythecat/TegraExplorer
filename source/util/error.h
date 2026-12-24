@@ -253,6 +253,9 @@ typedef struct _teError_t {
 # define TE_ERROR_KEY_DERIVATION_FAILED_PRECONDITION  TE_MAKE_ERROR(TE_ERROR_KEY_DERIVATION_MODULE, 1, COLOR_RED) // Module 5, Error code 1
 // Failed to validate preconditions. Most likely, an important key failed to derive. Note: I'll make this error more specific later.
 # define TE_ERROR_KEY_DERIVATION_ERISTA_KEYGEN_FAILED TE_MAKE_ERROR(TE_ERROR_KEY_DERIVATION_MODULE, 2, COLOR_RED) // Module 5, Error code 2
+// Atmosphere's TSEC binary for generating TSEC keys failed to properly return for an unknown reason.
+# define TE_ERROR_KEY_DERIVATION_BOOTROM_TOO_OLD      TE_MAKE_ERROR(TE_ERROR_KEY_DERIVATION_MODULE, 3, COLOR_RED) // Module 5, Error code 3
+// The consoles BootROM is older then expected, and cannot derive BIS key 0. (As far as I know, this shouldn't be possible on production consoles)
 /* TODO */
 
 /* Lua errors */
