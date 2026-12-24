@@ -19,6 +19,8 @@
 #ifndef _UTILS_H
 #define _UTILS_H
 
+#include <utils/types.h>
+
 #define AMS_PAYLOAD_PATH    "sd:/atmosphere/reboot_payload.bin"
 #define HEKATE_PAYLOAD_PATH "sd:/bootloader/update.bin"
 
@@ -36,6 +38,8 @@ void rebootOFW();
 void launchPayload(const char* path);
 void launchHekate();
 void launchAtmosphere();
+
+u32 fuseReadBootROMRevision();
 
 #define TE_UNUSED(x) (void)(x)
 

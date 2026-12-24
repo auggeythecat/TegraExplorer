@@ -23,9 +23,10 @@
 #include <storage/sd.h>
 #include <utils/util.h>
 
-#include "error.h"
 #include "../gfx/gfx.h"
-
+#include "error.h"
+#include "soc/fuse.h"
+#include "soc/t210.h"
 
 void powerOff()         { sd_end(); power_set_state(POWER_OFF_RESET);     }
 void rebootRCM()        { sd_end(); power_set_state(REBOOT_RCM);          }
@@ -85,4 +86,7 @@ void launchHekate() {
 
 void launchAtmosphere() {
     launchPayload(AMS_PAYLOAD_PATH);
+}
+u32 fuseReadBootROMRevision() {
+    return FUSE(FUSE_SOC_SPEEDO_1_CALIB) | (IS_ERISTA() ? 0 : BIT(12));
 }
