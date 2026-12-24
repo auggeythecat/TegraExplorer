@@ -16,21 +16,21 @@
  — along with this program.  If not, see <http://www.gnu.org/licenses/>.      —
  —————————————————————————————————————————————————————————————————————————————*/
 
-#include "t210Keys.h"
-
 #include <string.h>
+
+#include "keyMaster.h"
+
+#include "keyCommon.h"
 
 #include <sec/tsec.h>
 #include <sec/se.h>
+#include <soc/hw_init.h>
+#include <soc/t210.h>
 
 #include "../gfx/colors.h"
 #include "../util/error.h"
+
 #include "TSECKeygen.h"
-
-#define KEY_STRUCT t210Keys
-#include "keyCommon.h"
-
-t210Keys_t t210Keys = {};
 
 typedef struct _TSECKeys_t
 {
@@ -39,7 +39,7 @@ typedef struct _TSECKeys_t
     u8 tmp[SE_KEY_128_SIZE];
 } TSECKeys_t;
 
-void t210Derive_tsecroot() {
+static void _deriveKey_TSECRoot() {
     tsec_ctxt_t TSECContext = {};
     TSECKeys_t  TSECKeys    = {};
 
@@ -63,7 +63,8 @@ void t210Derive_tsecroot() {
     memcpy(GET_KEY(tsecroot), TSECKeys.tsecRoot, SE_KEY_128_SIZE);
 }
 
-void t210Derive_master00() {
+void deriveKey_master00() {
+    // TODO: This is Erista only!
     VALIDATE_KEYS(tsecroot)
 
     // Master key 00 encrypted with TSEC root key.
@@ -91,25 +92,3 @@ void t210Derive_master00() {
 
     memcpy(GET_KEY(master00), masterKey00, ARRAY_SIZE(masterKey00));
 }
-
-void t210Derive_device00() {
-    /* TODO: */
-}
-
-void t210Derive_bis00() {
-    /* TODO: */
-}
-
-void t210Derive_bis01() {
-    /* TODO: */
-}
-
-void t210Derive_bis02() {
-    /* TODO: */
-}
-
-void t210Derive_bis03() {
-    /* TODO: */
-}
-
-#undef KEY_STRUCT

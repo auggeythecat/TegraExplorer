@@ -24,20 +24,57 @@
 #include "../util/utils.h"
 #include "../util/varidiadicMacro.h"
 
-#include "t210B01Keys.h"
-#include "t210Keys.h"
+#include <sec/se.h>
 
-// TODO: Should this go in the respective header file?
-extern t210Keys_t    t210Keys;
-extern t210B01Keys_t t210B01Keys;
+typedef struct _teKeys_t {
+    union {
+        struct {
+            u8 bisTweak00[SE_KEY_128_SIZE];
+            u8 bisCrypt00[SE_KEY_128_SIZE];
+        };
 
-#define DERIVE_KEY(keyName)     (IS_ERISTA() ? t210DeriveKey_##key() : t210B01DeriveKey_##key())
-#define GET_SHARED_KEY(keyName) (IS_ERISTA() ? t210Keys.keyName      : t210B01Keys.keyName     )
+        u8 bis00[SE_KEY_256_SIZE];
+    };
+
+    union {
+        struct {
+            u8 bisTweak01[SE_KEY_128_SIZE];
+            u8 bisCrypt01[SE_KEY_128_SIZE];
+        };
+
+        u8 bis01[SE_KEY_256_SIZE];
+    };
+
+    union {
+        struct {
+            u8 bisTweak02[SE_KEY_128_SIZE];
+            u8 bisCrypt02[SE_KEY_128_SIZE];
+        };
+
+        u8 bis02[SE_KEY_256_SIZE];
+    };
+
+    union {
+        struct {
+            u8 bisTweak03[SE_KEY_128_SIZE];
+            u8 bisCrypt03[SE_KEY_128_SIZE];
+        };
+
+        u8 bis03[SE_KEY_256_SIZE];
+    };
+
+    u8 device00[SE_KEY_128_SIZE];
+    u8 master00[SE_KEY_128_SIZE];
+
+    // Unused on mariko.
+    u8 tsecroot[SE_KEY_128_SIZE];
+} teKeys_t;
+
+extern teKeys_t teKeys;
 
 bool validateKey(const u8* key);
 
-#ifdef KEY_STRUCT
-#define GET_KEY(keyName) (KEY_STRUCT.keyName)
+#define GET_KEY(keyName) (teKeys.keyName)
 #define DOES_KEY_EXIST(keyName) validateKey(GET_KEY(keyName))
 
 #define VALIDATE_KEYS_1(_1)                                 { if (DOES_KEY_EXIST(_1)                                                                                                                                                                                ) drawError(TE_ERROR_KEY_DERIVATION_FAILED_PRECONDITION); }
@@ -52,6 +89,9 @@ bool validateKey(const u8* key);
 // Surely 9 will be enough...
 
 #define VALIDATE_KEYS(...) TE_VA_MACRO_N(VALIDATE_KEYS, __VA_ARGS__)
-#endif
+
+#define KEYSLOT_TSEC_ROOT  13
+#define KEYSLOT_MASTER_KEK 13
+#define KEYSLOT_MASTER     13
 
 #endif //_KEYCOMMON_H

@@ -18,6 +18,11 @@
 
 #include "keyCommon.h"
 
+#include "../util/error.h"
+#include "../gfx/colors.h"
+
+teKeys_t teKeys = {};
+
 bool validateKey(const u8* key) {
     u32 total = 0;
 

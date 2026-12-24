@@ -16,11 +16,12 @@
  — along with this program.  If not, see <http://www.gnu.org/licenses/>.      —
  —————————————————————————————————————————————————————————————————————————————*/
 
-#ifndef _T210B01KEYS_H
-#define _T210B01KEYS_H
+#ifndef _BISKEYS_H
+#define _BISKEYS_H
 
-typedef struct _t210B01Keys_t {
-    /* TODO: */
-} t210B01Keys_t;
+void deriveKey_bis00();
+void deriveKey_bis01();
+void deriveKey_bis02();
+void deriveKey_bis03();
 
-#endif //_T210B01KEYS_H
+#endif // _BISKEYS_H
