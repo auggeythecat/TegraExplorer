@@ -54,7 +54,7 @@ OBJS += joycon touch btn hid
 OBJS += ff ffsystem ffunicode diskio nx_emmc_bis ramdisk emmc sdmmc sdmmc_driver sd
 
 # Key derivation
-OBJS += keyCommon keyMaster keyBIS
+OBJS += keyCommon keyMaster keyBIS keyTSEC
 # Math and utils
 OBJS += utils sPrintF math vector unlzma_tiny util error
 

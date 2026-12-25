@@ -19,7 +19,6 @@
 #include "keyCommon.h"
 
 #include "../util/error.h"
-#include "../gfx/colors.h"
 
 teKeys_t teKeys = {};
 

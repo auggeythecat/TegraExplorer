@@ -63,11 +63,13 @@ typedef struct _teKeys_t {
         u8 bis03[SE_KEY_256_SIZE];
     };
 
-    u8 device00[SE_KEY_128_SIZE];
     u8 master00[SE_KEY_128_SIZE];
 
     // Unused on Mariko.
-    u8 tsecroot[SE_KEY_128_SIZE];
+    u8 TSECRoot[SE_KEY_128_SIZE];
+    u8 TSEC[SE_KEY_128_SIZE];
+
+    u8 device00[SE_KEY_128_SIZE];
 } teKeys_t;
 
 extern teKeys_t teKeys;
@@ -90,6 +92,7 @@ bool validateKey(const u8* key);
 
 #define VALIDATE_KEYS(...) TE_VA_MACRO_N(VALIDATE_KEYS, __VA_ARGS__)
 
+#define KEYSLOT_TSEC       12
 #define KEYSLOT_TSEC_ROOT  13
 #define KEYSLOT_MASTER_KEK 13
 #define KEYSLOT_MASTER     13
