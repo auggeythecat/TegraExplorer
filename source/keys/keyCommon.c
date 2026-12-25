@@ -32,3 +32,5 @@ bool validateKey(const u8* key) {
 
     return total == 0;
 }
+
+// TODO: Check keyslot access for stupid modchip firmware!

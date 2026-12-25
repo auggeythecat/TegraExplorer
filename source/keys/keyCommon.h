@@ -66,7 +66,7 @@ typedef struct _teKeys_t {
     u8 device00[SE_KEY_128_SIZE];
     u8 master00[SE_KEY_128_SIZE];
 
-    // Unused on mariko.
+    // Unused on Mariko.
     u8 tsecroot[SE_KEY_128_SIZE];
 } teKeys_t;
 
@@ -74,7 +74,7 @@ extern teKeys_t teKeys;
 
 bool validateKey(const u8* key);
 
-#define GET_KEY(keyName) (teKeys.keyName)
+#define        GET_KEY(keyName) (teKeys.keyName)
 #define DOES_KEY_EXIST(keyName) validateKey(GET_KEY(keyName))
 
 #define VALIDATE_KEYS_1(_1)                                 { if (DOES_KEY_EXIST(_1)                                                                                                                                                                                ) drawError(TE_ERROR_KEY_DERIVATION_FAILED_PRECONDITION); }
@@ -93,5 +93,6 @@ bool validateKey(const u8* key);
 #define KEYSLOT_TSEC_ROOT  13
 #define KEYSLOT_MASTER_KEK 13
 #define KEYSLOT_MASTER     13
+#define KEYSLOT_MARIKO_KEK 12
 
 #endif //_KEYCOMMON_H
