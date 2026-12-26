@@ -69,8 +69,10 @@ typedef struct _teKeys_t {
     u8 TSECRoot[SE_KEY_128_SIZE];
     u8 TSEC[SE_KEY_128_SIZE];
     u8 keyblobKey00[SE_KEY_128_SIZE];
+    u8 console[SE_KEY_128_SIZE];
 
-    u8 device00[SE_KEY_128_SIZE];
+    u8 device[SE_KEY_128_SIZE];
+    u8 specializedDevice[SE_KEY_128_SIZE];
 } teKeys_t;
 
 extern teKeys_t teKeys;
@@ -98,7 +100,8 @@ bool validateKey(const u8* key);
 #define KEYSLOT_MASTER_KEK 13
 #define KEYSLOT_MASTER     13
 #define KEYSLOT_MARIKO_KEK 12
-
 #define KEYSLOT_SECUREBOOT 14
+
+#define KEYSLOT_WORK       9
 
 #endif //_KEYCOMMON_H
