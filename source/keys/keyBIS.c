@@ -26,17 +26,12 @@
 #include "../util/utils.h"
 
 #include "TSECKeygen.h"
+#include "keyAES.h"
+#include "keyCommon.h"
 
-static void _generateSpecificAESKey() {
-    const u8 specificAESKeySource[SE_KEY_128_SIZE] = {
-        0xE2, 0xD6, 0xB8, 0x7A, 0x11, 0x9C, 0xB8, 0x80, 0xE8, 0x22, 0x88, 0x8A, 0x46, 0xFB, 0xA1, 0x95
-    };
-
-    if (fuseReadBootROMRevision() < 0xF7)
-        drawError(TE_ERROR_KEY_DERIVATION_BOOTROM_TOO_OLD);
-
-    /* ... */
-}
+static const u8 bisKEKSource[SE_KEY_128_SIZE] = {
+    0x34, 0xC1, 0xA0, 0xC4, 0x82, 0x58, 0xF8, 0xB4, 0xFA, 0x9E, 0x5E, 0x6A, 0xDA, 0xFC, 0x7E, 0x4F,
+};
 
 void deriveKey_bis00() {
     const u8 bisKey00CryptSource[SE_KEY_128_SIZE] = {
@@ -47,7 +42,8 @@ void deriveKey_bis00() {
         0x7D, 0x92, 0xB0, 0x3A, 0xA8, 0xBF, 0xDE, 0xE1, 0xA7, 0x4C, 0x3B, 0x6E, 0x35, 0xCB, 0x71, 0x06
     };
 
-    /* ... */
+    generateSpecificAESKey(GET_KEY(bisCrypt00), bisKey00CryptSource);
+    generateSpecificAESKey(GET_KEY(bisTweak00), bisKey00TweakSource);
 }
 
 void deriveKey_bis01() {
@@ -59,7 +55,12 @@ void deriveKey_bis01() {
         0x44, 0x42, 0x4E, 0xDA, 0xB4, 0x9D, 0xFC, 0xD9, 0x87, 0x77, 0x24, 0x9A, 0xDC, 0x9F, 0x7C, 0xA4
     };
 
-    /* ... */
+    u8 bisKEK[SE_KEY_128_SIZE];
+
+    generateAESKEK(bisKEK, bisKEKSource);
+
+    generateAESKey(GET_KEY(bisCrypt01), bisKEK, bisKey01CryptSource);
+    generateAESKey(GET_KEY(bisTweak01), bisKEK, bisKey01TweakSource);
 }
 
 void deriveKey_bis02() {
@@ -71,7 +72,12 @@ void deriveKey_bis02() {
         0x4D, 0x12, 0xE1, 0x4B, 0x2A, 0x47, 0x4C, 0x1C, 0x09, 0xCB, 0x03, 0x59, 0xF0, 0x15, 0xF4, 0xE4
     };
 
-    /* ... */
+    u8 bisKEK[SE_KEY_128_SIZE];
+
+    generateAESKEK(bisKEK, bisKEKSource);
+
+    generateAESKey(GET_KEY(bisCrypt02), bisKEK, bisKey02CryptSource);
+    generateAESKey(GET_KEY(bisTweak02), bisKEK, bisKey02TweakSource);
 }
 
 void deriveKey_bis03() {
@@ -83,5 +89,10 @@ void deriveKey_bis03() {
         0x4D, 0x12, 0xE1, 0x4B, 0x2A, 0x47, 0x4C, 0x1C, 0x09, 0xCB, 0x03, 0x59, 0xF0, 0x15, 0xF4, 0xE4
     };
 
-    /* ... */
+    u8 bisKEK[SE_KEY_128_SIZE];
+
+    generateAESKEK(bisKEK, bisKEKSource);
+
+    generateAESKey(GET_KEY(bisCrypt03), bisKEK, bisKey03CryptSource);
+    generateAESKey(GET_KEY(bisTweak03), bisKEK, bisKey03TweakSource);
 }

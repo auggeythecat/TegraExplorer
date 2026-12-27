@@ -103,5 +103,5 @@ bool validateKey(const u8* key);
 #define KEYSLOT_SECUREBOOT 14
 
 #define KEYSLOT_WORK       9
-
+#define KEYSLOT_AES        8
 #endif //_KEYCOMMON_H

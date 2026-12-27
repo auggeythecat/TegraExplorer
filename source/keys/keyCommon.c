@@ -33,3 +33,7 @@ bool validateKey(const u8* key) {
 }
 
 // TODO: Check keyslot access for stupid modchip firmware!
+
+void deriveRelevantKeys() {
+
+}
