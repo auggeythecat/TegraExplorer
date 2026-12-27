@@ -77,20 +77,20 @@ typedef struct _teKeys_t {
 
 extern teKeys_t teKeys;
 
-bool validateKey(const u8* key);
+#define VALIDATE_KEY(keyName) (memcmp(GET_KEY(keyName), "\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00", 16) == 0)
 
-#define        GET_KEY(keyName) (teKeys.keyName)
-#define DOES_KEY_EXIST(keyName) validateKey(GET_KEY(keyName))
+#define    GET_KEY(keyName) teKeys.keyName
+#define DERIVE_KEY(keyName) deriveKey_##keyName()
 
-#define VALIDATE_KEYS_1(_1)                                 { if (DOES_KEY_EXIST(_1)                                                                                                                                                                                ) drawError(TE_ERROR_KEY_DERIVATION_FAILED_PRECONDITION); }
-#define VALIDATE_KEYS_2(_1, _2)                             { if (DOES_KEY_EXIST(_1) || DOES_KEY_EXIST(_2)                                                                                                                                                          ) drawError(TE_ERROR_KEY_DERIVATION_FAILED_PRECONDITION); }
-#define VALIDATE_KEYS_3(_1, _2, _3)                         { if (DOES_KEY_EXIST(_1) || DOES_KEY_EXIST(_2) || DOES_KEY_EXIST(_3)                                                                                                                                    ) drawError(TE_ERROR_KEY_DERIVATION_FAILED_PRECONDITION); }
-#define VALIDATE_KEYS_4(_1, _2, _3, _4)                     { if (DOES_KEY_EXIST(_1) || DOES_KEY_EXIST(_2) || DOES_KEY_EXIST(_3) || DOES_KEY_EXIST(_4)                                                                                                              ) drawError(TE_ERROR_KEY_DERIVATION_FAILED_PRECONDITION); }
-#define VALIDATE_KEYS_5(_1, _2, _3, _4, _5)                 { if (DOES_KEY_EXIST(_1) || DOES_KEY_EXIST(_2) || DOES_KEY_EXIST(_3) || DOES_KEY_EXIST(_4) || DOES_KEY_EXIST(_5)                                                                                        ) drawError(TE_ERROR_KEY_DERIVATION_FAILED_PRECONDITION); }
-#define VALIDATE_KEYS_6(_1, _2, _3, _4, _5, _6)             { if (DOES_KEY_EXIST(_1) || DOES_KEY_EXIST(_2) || DOES_KEY_EXIST(_3) || DOES_KEY_EXIST(_4) || DOES_KEY_EXIST(_5) || DOES_KEY_EXIST(_6)                                                                  ) drawError(TE_ERROR_KEY_DERIVATION_FAILED_PRECONDITION); }
-#define VALIDATE_KEYS_7(_1, _2, _3, _4, _5, _6, _7)         { if (DOES_KEY_EXIST(_1) || DOES_KEY_EXIST(_2) || DOES_KEY_EXIST(_3) || DOES_KEY_EXIST(_4) || DOES_KEY_EXIST(_5) || DOES_KEY_EXIST(_6) || DOES_KEY_EXIST(_7)                                            ) drawError(TE_ERROR_KEY_DERIVATION_FAILED_PRECONDITION); }
-#define VALIDATE_KEYS_8(_1, _2, _3, _4, _5, _6, _7, _8)     { if (DOES_KEY_EXIST(_1) || DOES_KEY_EXIST(_2) || DOES_KEY_EXIST(_3) || DOES_KEY_EXIST(_4) || DOES_KEY_EXIST(_5) || DOES_KEY_EXIST(_6) || DOES_KEY_EXIST(_7) || DOES_KEY_EXIST(_8)                      ) drawError(TE_ERROR_KEY_DERIVATION_FAILED_PRECONDITION); }
-#define VALIDATE_KEYS_9(_1, _2, _3, _4, _5, _6, _7, _8, _9) { if (DOES_KEY_EXIST(_1) || DOES_KEY_EXIST(_2) || DOES_KEY_EXIST(_3) || DOES_KEY_EXIST(_4) || DOES_KEY_EXIST(_5) || DOES_KEY_EXIST(_6) || DOES_KEY_EXIST(_7) || DOES_KEY_EXIST(_8) || DOES_KEY_EXIST(_9)) drawError(TE_ERROR_KEY_DERIVATION_FAILED_PRECONDITION); }
+#define VALIDATE_KEYS_1(_1)                                 { if (VALIDATE_KEY(_1)                                                                                                                                                                ) drawError(TE_ERROR_KEY_DERIVATION_FAILED_PRECONDITION); return; }
+#define VALIDATE_KEYS_2(_1, _2)                             { if (VALIDATE_KEY(_1) || VALIDATE_KEY(_2)                                                                                                                                            ) drawError(TE_ERROR_KEY_DERIVATION_FAILED_PRECONDITION); return; }
+#define VALIDATE_KEYS_3(_1, _2, _3)                         { if (VALIDATE_KEY(_1) || VALIDATE_KEY(_2) || VALIDATE_KEY(_3)                                                                                                                        ) drawError(TE_ERROR_KEY_DERIVATION_FAILED_PRECONDITION); return; }
+#define VALIDATE_KEYS_4(_1, _2, _3, _4)                     { if (VALIDATE_KEY(_1) || VALIDATE_KEY(_2) || VALIDATE_KEY(_3) || VALIDATE_KEY(_4)                                                                                                    ) drawError(TE_ERROR_KEY_DERIVATION_FAILED_PRECONDITION); return; }
+#define VALIDATE_KEYS_5(_1, _2, _3, _4, _5)                 { if (VALIDATE_KEY(_1) || VALIDATE_KEY(_2) || VALIDATE_KEY(_3) || VALIDATE_KEY(_4) || VALIDATE_KEY(_5)                                                                                ) drawError(TE_ERROR_KEY_DERIVATION_FAILED_PRECONDITION); return; }
+#define VALIDATE_KEYS_6(_1, _2, _3, _4, _5, _6)             { if (VALIDATE_KEY(_1) || VALIDATE_KEY(_2) || VALIDATE_KEY(_3) || VALIDATE_KEY(_4) || VALIDATE_KEY(_5) || VALIDATE_KEY(_6)                                                            ) drawError(TE_ERROR_KEY_DERIVATION_FAILED_PRECONDITION); return; }
+#define VALIDATE_KEYS_7(_1, _2, _3, _4, _5, _6, _7)         { if (VALIDATE_KEY(_1) || VALIDATE_KEY(_2) || VALIDATE_KEY(_3) || VALIDATE_KEY(_4) || VALIDATE_KEY(_5) || VALIDATE_KEY(_6) || VALIDATE_KEY(_7)                                        ) drawError(TE_ERROR_KEY_DERIVATION_FAILED_PRECONDITION); return; }
+#define VALIDATE_KEYS_8(_1, _2, _3, _4, _5, _6, _7, _8)     { if (VALIDATE_KEY(_1) || VALIDATE_KEY(_2) || VALIDATE_KEY(_3) || VALIDATE_KEY(_4) || VALIDATE_KEY(_5) || VALIDATE_KEY(_6) || VALIDATE_KEY(_7) || VALIDATE_KEY(_8)                    ) drawError(TE_ERROR_KEY_DERIVATION_FAILED_PRECONDITION); return; }
+#define VALIDATE_KEYS_9(_1, _2, _3, _4, _5, _6, _7, _8, _9) { if (VALIDATE_KEY(_1) || VALIDATE_KEY(_2) || VALIDATE_KEY(_3) || VALIDATE_KEY(_4) || VALIDATE_KEY(_5) || VALIDATE_KEY(_6) || VALIDATE_KEY(_7) || VALIDATE_KEY(_8) || VALIDATE_KEY(_9)) drawError(TE_ERROR_KEY_DERIVATION_FAILED_PRECONDITION); return; }
 // Surely 9 will be enough...
 
 #define VALIDATE_KEYS(...) TE_VA_MACRO_N(VALIDATE_KEYS, __VA_ARGS__)

@@ -18,6 +18,8 @@
 
 #include "keyAES.h"
 
+#include <string.h>
+
 #include <sec/se.h>
 
 #include "../gfx/colors.h"

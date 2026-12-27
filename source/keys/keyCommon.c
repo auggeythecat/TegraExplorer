@@ -22,16 +22,6 @@
 
 teKeys_t teKeys = {};
 
-bool validateKey(const u8* key) {
-    u32 total = 0;
-
-    for (u32 i = 0; i < ARRAY_SIZE(key); i++) {
-        total += key[i];
-    }
-
-    return total == 0;
-}
-
 // TODO: Check keyslot access for stupid modchip firmware!
 
 void deriveRelevantKeys() {
