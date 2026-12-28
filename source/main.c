@@ -102,12 +102,12 @@ static void _showErrors() {
     }
 
     switch (*(u32*)EXCEPTION_TYPE_ADDRESS) {
-    case  RST: drawError(TE_EXCEPTION_RESET);          break;
-    case UNDF: drawError(TE_EXCEPTION_UNDEFINED);      break;
-    case PABT: drawError(TE_EXCEPTION_PREFETCH_ABORT); break;
-    case DABT: drawError(TE_EXCEPTION_DATA_ABORT);     break;
-    case  WDT: drawError(TE_EXCEPTION_WATCHDOG);       break;
-    default  : drawError(TE_EXCEPTION_UNKNOWN);        break;
+    case  RST: DRAW_ERROR(TE_EXCEPTION_RESET);          break;
+    case UNDF: DRAW_ERROR(TE_EXCEPTION_UNDEFINED);      break;
+    case PABT: DRAW_ERROR(TE_EXCEPTION_PREFETCH_ABORT); break;
+    case DABT: DRAW_ERROR(TE_EXCEPTION_DATA_ABORT);     break;
+    case  WDT: DRAW_ERROR(TE_EXCEPTION_WATCHDOG);       break;
+    default  : DRAW_ERROR(TE_EXCEPTION_UNKNOWN);        break;
     }
 }
 

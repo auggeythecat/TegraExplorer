@@ -48,4 +48,8 @@
 # define DEBUG_UART_BAUDRATE 115200
 #endif
 
+// #define TE_ERROR_LEVEL_0 1
+#define TE_ERROR_LEVEL_1 1
+/* ... */
+
 #endif //_CONFIGURATION_H

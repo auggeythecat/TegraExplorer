@@ -51,14 +51,14 @@ typedef struct _teError_t {
 #define      E_DISCARD(expr) { (void)(expr);         }
 #define          E_SUCCESS() { E_RETURN(TE_SUCCESS); }
 
-#define         E_SHOW_UNLESS(expr       ) { if ( const error e = (expr); E_IS_FAILURE(error) ) { drawError(error); } }
+#define         E_SHOW_UNLESS(expr       ) { if ( const error e = (expr); E_IS_FAILURE(error) ) { DRAW_ERROR(error); } }
 #define       E_RETURN_UNLESS(expr       ) { if ( const error e = (expr); E_IS_FAILURE(error) ) {  E_RETURN(error); } }
 
 #define E_RETURN_ERROR_UNLESS(expr, error) { if (                 (expr) )                      {  E_RETURN(error); } }
-#define   E_SHOW_ERROR_UNLESS(expr, error) { if (                 (expr) )                      { drawError(error); } }
+#define   E_SHOW_ERROR_UNLESS(expr, error) { if (                 (expr) )                      { DRAW_ERROR(error); } }
 
-#define         E_SHOW_UNLESS_THEN_GOTO(expr,        label) { if ( const error e = (expr); E_IS_FAILURE(error) ) { drawError(error); goto label; } }
-#define   E_SHOW_ERROR_UNLESS_THEN_GOTO(expr, error, label) { if (                 (expr) )                      { drawError(error); goto label; } }
+#define         E_SHOW_UNLESS_THEN_GOTO(expr,        label) { if ( const error e = (expr); E_IS_FAILURE(error) ) { DRAW_ERROR(error); goto label; } }
+#define   E_SHOW_ERROR_UNLESS_THEN_GOTO(expr, error, label) { if (                 (expr) )                      { DRAW_ERROR(error); goto label; } }
 
 #define         E_SHOW_UNLESS_ABORT(expr       ) {         E_SHOW_UNLESS(expr       ); powerOff(); }
 #define       E_RETURN_UNLESS_ABORT(expr       ) {       E_RETURN_UNLESS(expr       ); powerOff(); }
@@ -308,7 +308,13 @@ typedef struct _teError_t {
 # define TE_EXCEPTION_UNKNOWN            TE_MAKE_ERROR(TE_EXCEPTION_MODULE, 7, COLOR_RED) // Module 255, Error code 7
 // Exception magic was found, but the type was not specified. Shouldn't be possible.
 
-void drawError(teError_t error);
+#if TE_ERROR_LEVEL_1)
+#define DRAW_ERROR(error) drawError(error, __LINE__, __PRETTY_FUNCTION__);
+#elif TE_ERROR_LEVEL_1
+#define DRAW_ERROR(error) drawError(error, 0, NULL);
+#endif
+
+void drawError(teError_t error, u32 line, const char* function);
 // TODO: Add more context (ie, pc, stack, etc.)
 
 #endif //_ERROR_H

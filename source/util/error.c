@@ -26,8 +26,16 @@
 #endif
 #include "hid.h"
 
+#if TE_ERROR_LEVEL_1
+#define  OUTER_LENGTH(fontSize) (36 * (fontSize))
+#define  OUTER_HEIGHT(fontSize) (15 * (fontSize))
+#elif TE_ERROR_LEVEL_0
 #define  OUTER_LENGTH(fontSize) (36 * (fontSize))
 #define  OUTER_HEIGHT(fontSize) (13 * (fontSize))
+#else
+#error "TegraExplorer: Error level not defined!"
+#endif
+
 #define OUTER_START_X(fontSize) ((SCREEN_WIDTH  - OUTER_LENGTH(fontSize)) / 2)
 #define OUTER_START_Y(fontSize) ((SCREEN_HEIGHT - OUTER_HEIGHT(fontSize)) / 2)
 #define   OUTER_END_X(fontSize) (OUTER_START_X(fontSize) + OUTER_LENGTH(fontSize))
@@ -55,7 +63,7 @@ static u32 _getLR() {
     return lr;
 }
 
-void drawError(const teError_t error) {
+void drawError(const teError_t error, const u32 line, const char* function) {
     if (error.code == 0) return;
 
     const u32 size = gfxCon.fntsz;
@@ -70,7 +78,12 @@ void drawError(const teError_t error) {
     gfxPutS(titleString);
 
     gfxConSetPos(BODY_X(size), BODY_Y(size));
-    gfxPrintF("%NModule: %s (%d)%nCode  : %d%nAddr  : %x", gfxCon.x, error.moduleName, error.module, error.code, _getLR());
+
+#if TE_ERROR_LEVEL_0
+        gfxPrintF("%NModule: %s (%d)%nCode  : %d%nAddr  : %x", gfxCon.x, error.moduleName, error.module, error.code, _getLR());
+#elif TE_ERROR_LEVEL_1
+        gfxPrintF("%NModule: %s (%d)%nCode  : %d%nAddr  : %x%nLine  : %d%nFunc  : %s", gfxCon.x, error.moduleName, error.module, error.code, _getLR(), line, function);
+#endif
 
     const char* footerString = "Press A to continue.";
     gfxConSetPos(FOOTER_X(size, strlen(footerString)), FOOTER_Y(size));

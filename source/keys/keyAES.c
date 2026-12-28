@@ -33,7 +33,7 @@ void generateSpecificAESKey(u8* outKey, const u8* keySource) {
     };
 
     if (fuseReadBootROMRevision() < 0xF7) {
-        drawError(TE_ERROR_KEY_DERIVATION_BOOTROM_TOO_OLD);
+        DRAW_ERROR(TE_ERROR_KEY_DERIVATION_BOOTROM_TOO_OLD);
         return;
     }
 
