@@ -124,6 +124,9 @@ void deriveKey_device() {
 
         generation = generation >= 3 ? generation - 3 : 0;
 
+        if (generation > ARRAY_SIZE(deviceKeySourceSources))
+            DRAW_ERROR(TE_ERROR_KEY_DERIVATION_KEY_GEN_REVISION_TOO_NEW);
+
         se_aes_key_set(KEYSLOT_WORK, GET_KEY(specializedDevice), SE_KEY_128_SIZE);
 
         se_aes_crypt_ecb(KEYSLOT_WORK, DECRYPT, tempKeySource, deviceKeySourceSources[generation], SE_KEY_128_SIZE);

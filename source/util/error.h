@@ -250,12 +250,14 @@ typedef struct _teError_t {
 #define TE_ERROR_KEY_DERIVATION_MODULE      4 // Module 4, 0x04
 #define TE_ERROR_KEY_DERIVATION_MODULE_NAME "Key/Cryptography"
 // Offset relative to zero for where key derivation error definitions start.
-# define TE_ERROR_KEY_DERIVATION_FAILED_PRECONDITION  TE_MAKE_ERROR(TE_ERROR_KEY_DERIVATION_MODULE, 1, COLOR_RED) // Module 5, Error code 1
+# define TE_ERROR_KEY_DERIVATION_FAILED_PRECONDITION      TE_MAKE_ERROR(TE_ERROR_KEY_DERIVATION_MODULE, 1, COLOR_RED) // Module 5, Error code 1
 // Failed to validate preconditions. Most likely, an important key failed to derive. Note: I'll make this error more specific later.
-# define TE_ERROR_KEY_DERIVATION_ERISTA_KEYGEN_FAILED TE_MAKE_ERROR(TE_ERROR_KEY_DERIVATION_MODULE, 2, COLOR_RED) // Module 5, Error code 2
+# define TE_ERROR_KEY_DERIVATION_ERISTA_KEYGEN_FAILED     TE_MAKE_ERROR(TE_ERROR_KEY_DERIVATION_MODULE, 2, COLOR_RED) // Module 5, Error code 2
 // Atmosphere's TSEC binary for generating TSEC keys failed to properly return for an unknown reason.
-# define TE_ERROR_KEY_DERIVATION_BOOTROM_TOO_OLD      TE_MAKE_ERROR(TE_ERROR_KEY_DERIVATION_MODULE, 3, COLOR_RED) // Module 5, Error code 3
+# define TE_ERROR_KEY_DERIVATION_BOOTROM_TOO_OLD          TE_MAKE_ERROR(TE_ERROR_KEY_DERIVATION_MODULE, 3, COLOR_RED) // Module 5, Error code 3
 // The consoles BootROM is older then expected, and cannot derive BIS key 0. (As far as I know, this shouldn't be possible on production consoles)
+# define TE_ERROR_KEY_DERIVATION_KEY_GEN_REVISION_TOO_NEW TE_MAKE_ERROR(TE_ERROR_KEY_DERIVATION_MODULE, 4, COLOR_RED) // Module 5, Error code 4
+// The console was made after when was expected. BIS keys cannot be properly derived, since they are reliant on up-to-date device keys on your console.
 /* TODO */
 
 /* Lua errors */
