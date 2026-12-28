@@ -29,8 +29,8 @@
 typedef struct _teKeys_t {
     union {
         struct {
-            u8 bisTweak00[SE_KEY_128_SIZE];
             u8 bisCrypt00[SE_KEY_128_SIZE];
+            u8 bisTweak00[SE_KEY_128_SIZE];
         };
 
         u8 bis00[SE_KEY_256_SIZE];
@@ -38,8 +38,8 @@ typedef struct _teKeys_t {
 
     union {
         struct {
-            u8 bisTweak01[SE_KEY_128_SIZE];
             u8 bisCrypt01[SE_KEY_128_SIZE];
+            u8 bisTweak01[SE_KEY_128_SIZE];
         };
 
         u8 bis01[SE_KEY_256_SIZE];
@@ -47,8 +47,8 @@ typedef struct _teKeys_t {
 
     union {
         struct {
-            u8 bisTweak02[SE_KEY_128_SIZE];
             u8 bisCrypt02[SE_KEY_128_SIZE];
+            u8 bisTweak02[SE_KEY_128_SIZE];
         };
 
         u8 bis02[SE_KEY_256_SIZE];
@@ -56,8 +56,8 @@ typedef struct _teKeys_t {
 
     union {
         struct {
-            u8 bisTweak03[SE_KEY_128_SIZE];
             u8 bisCrypt03[SE_KEY_128_SIZE];
+            u8 bisTweak03[SE_KEY_128_SIZE];
         };
 
         u8 bis03[SE_KEY_256_SIZE];
