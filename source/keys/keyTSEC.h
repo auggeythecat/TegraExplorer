@@ -19,4 +19,6 @@
 #ifndef _KEYTSEC_H
 #define _KEYTSEC_H
 
+void deriveKey_TSEC();
+
 #endif // _KEYTSEC_H

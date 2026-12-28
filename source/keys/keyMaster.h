@@ -19,4 +19,6 @@
 #ifndef _MASTERKEYS_H
 #define _MASTERKEYS_H
 
+void deriveKey_master00();
+
 #endif // _MASTERKEYS_H
