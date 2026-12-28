@@ -17,13 +17,46 @@
  —————————————————————————————————————————————————————————————————————————————*/
 
 #include "keyCommon.h"
+#include "../gfx/gfx.h"
+#include "keyAES.h"
+#include "keyBIS.h"
+#include "keyDevice.h"
+#include "keyKeyblob.h"
+#include "keyMaster.h"
+#include "keyTSEC.h"
 
 #include "../util/error.h"
+#include "soc/hw_init.h"
+#include "soc/t210.h"
 
 teKeys_t teKeys = {};
 
 // TODO: Check keyslot access for stupid modchip firmware!
 
 void deriveRelevantKeys() {
+    if (IS_ERISTA())
+        deriveKey_TSEC();
 
+    if (IS_ERISTA())
+        deriveKey_keyblob00();
+
+    deriveKey_master00();
+
+    if (IS_ERISTA())
+        deriveKey_console();
+
+    deriveKey_specializedDevice();
+    deriveKey_device();
+
+    deriveKey_bis00();
+    deriveKey_bis01();
+    deriveKey_bis02();
+    deriveKey_bis03();
+}
+
+void printKey(const u8* key) {
+    for (u32 i = 0; i < SE_KEY_128_SIZE; i++)
+        gfxPrintF("%02x", key[i]);
+
+    gfxPutC('\n');
 }

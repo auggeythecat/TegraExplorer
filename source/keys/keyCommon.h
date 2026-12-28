@@ -77,8 +77,7 @@ extern teKeys_t teKeys;
 
 #define VALIDATE_KEY(keyName) (memcmp(GET_KEY(keyName), "\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00", 16) == 0)
 
-#define    GET_KEY(keyName) teKeys.keyName
-#define DERIVE_KEY(keyName) deriveKey_##keyName()
+#define GET_KEY(keyName) teKeys.keyName
 
 #define VALIDATE_KEYS_1(_1)                                 { if (VALIDATE_KEY(_1)                                                                                                                                                                ) DRAW_ERROR(TE_ERROR_KEY_DERIVATION_FAILED_PRECONDITION); return; }
 #define VALIDATE_KEYS_2(_1, _2)                             { if (VALIDATE_KEY(_1) || VALIDATE_KEY(_2)                                                                                                                                            ) DRAW_ERROR(TE_ERROR_KEY_DERIVATION_FAILED_PRECONDITION); return; }
@@ -92,6 +91,9 @@ extern teKeys_t teKeys;
 // Surely 9 will be enough...
 
 #define VALIDATE_KEYS(...) TE_VA_MACRO_N(VALIDATE_KEYS, __VA_ARGS__)
+
+void deriveRelevantKeys();
+void printKey(const u8* key);
 
 #define KEYSLOT_TSEC       12
 #define KEYSLOT_TSEC_ROOT  13
