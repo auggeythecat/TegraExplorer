@@ -22,6 +22,7 @@
 
 #include "../util/error.h"
 #include "../gfx/colors.h"
+#include "../gfx/gfx.h"
 #include "keyCommon.h"
 
 #include "TSECKeygen.h"
@@ -29,34 +30,25 @@
 #include <sec/tsec.h>
 #include <sec/se.h>
 
-typedef struct _TSECKeys_t
-{
-    u8 TSEC[SE_KEY_128_SIZE];
-    u8 TSECRoot[SE_KEY_128_SIZE];
-    u8 tmp[SE_KEY_128_SIZE];
-} TSECKeys_t;
 
-void deriveKey_TSECRoot() {
-    tsec_ctxt_t TSECContext = {};
-    TSECKeys_t  TSECKeys    = {};
+void deriveKey_TSEC() {
+    tsec_ctxt_t TSECContext;
+    u8* TSECKey[SE_KEY_128_SIZE];
 
     TSECContext.fw   = (u8*)source_keys_TSECKeygen;
-    TSECContext.size = ARRAY_SIZE(source_keys_TSECKeygen);
+    TSECContext.size = 0x1F00;
     TSECContext.type = TSEC_FW_TYPE_NEW;
 
     u32 retries = 0;
-    while (tsec_query(&TSECKeys, &TSECContext) < 0) {
-        memset(&TSECKeys, 0x00, 0x20);
+    while (tsec_query(TSECKey, &TSECContext) < 0) {
+        memset(TSECKey, 0x00, 0x20);
 
         retries++;
 
         // I don't quite understand why hekate does this yet, but I will add it just to be safe.
         if (retries >= 25) {
-            drawError(TE_ERROR_KEY_DERIVATION_ERISTA_KEYGEN_FAILED);
+            DRAW_ERROR(TE_ERROR_KEY_DERIVATION_ERISTA_KEYGEN_FAILED);
             return;
         }
     }
-
-    memcpy(GET_KEY(TSECRoot), TSECKeys.TSECRoot, SE_KEY_128_SIZE);
-    memcpy(GET_KEY(TSEC)    , TSECKeys.TSEC    , SE_KEY_128_SIZE);
 }

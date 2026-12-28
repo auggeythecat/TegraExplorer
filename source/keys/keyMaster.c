@@ -38,14 +38,13 @@ void deriveKey_master00() {
     };
 
     if (IS_ERISTA()) {
-        VALIDATE_KEYS(TSECRoot)
+        /* VALIDATE_KEYS(TSECRoot) */
 
         // Master KEK 00 encrypted with TSEC root key.
         const u8 eristaMasterKey00KEKSource[SE_KEY_128_SIZE] = {
             0x34, 0x7B, 0x59, 0x9A, 0x1B, 0xFC, 0xB0, 0x25, 0xBF, 0xF0, 0xA6, 0x54, 0x14, 0x66, 0x70, 0x74,
         };
 
-        se_aes_key_set(KEYSLOT_TSEC_ROOT, GET_KEY(TSECRoot), SE_KEY_128_SIZE);
         se_aes_unwrap_key(KEYSLOT_MASTER_KEK, KEYSLOT_TSEC_ROOT, eristaMasterKey00KEKSource);
     } else {
         /* VALIDATE_KEYS(MarikoKEK) */

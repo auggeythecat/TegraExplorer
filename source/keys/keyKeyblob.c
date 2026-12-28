@@ -28,15 +28,13 @@
 #include "../util/error.h"
 
 void deriveKey_keyblob00() {
-    VALIDATE_KEYS(TSEC /*, secureBoot */)
+    /*VALIDATE_KEYS(TSEC, secureBoot) */
 
     const u8 keyblobKey00Source[SE_KEY_128_SIZE] = {
         0xDF, 0x20, 0x6F, 0x59, 0x44, 0x54, 0xEF, 0xDC, 0x70, 0x74, 0x48, 0x3B, 0x0D, 0xED, 0x9F, 0xD3,
     };
 
     u8 work[SE_KEY_128_SIZE] = {};
-
-    se_aes_key_set(KEYSLOT_TSEC, GET_KEY(TSEC), SE_KEY_128_SIZE);
 
     se_aes_crypt_ecb(KEYSLOT_TSEC, DECRYPT, work, keyblobKey00Source, SE_KEY_128_SIZE);
 

@@ -66,8 +66,6 @@ typedef struct _teKeys_t {
     u8 master00[SE_KEY_128_SIZE];
 
     // Unused on Mariko.
-    u8 TSECRoot[SE_KEY_128_SIZE];
-    u8 TSEC[SE_KEY_128_SIZE];
     u8 keyblobKey00[SE_KEY_128_SIZE];
     u8 console[SE_KEY_128_SIZE];
 
