@@ -123,6 +123,7 @@ void deriveKey_device() {
         u8 tempKeySource[SE_KEY_128_SIZE] = {};
 
         generation = generation >= 3 ? generation - 3 : 0;
+        generation = generation != 0 ? generation - 1 : 0;
 
         if (generation > ARRAY_SIZE(deviceKeySourceSources))
             DRAW_ERROR(TE_ERROR_KEY_DERIVATION_KEY_GEN_REVISION_TOO_NEW);
@@ -135,6 +136,10 @@ void deriveKey_device() {
 
         se_aes_unwrap_key(KEYSLOT_WORK, KEYSLOT_WORK, deviceKEKSources[generation]);
 
-        se_aes_crypt_ecb(KEYSLOT_WORK, DECRYPT, GET_KEY(device), tempKeySource, SE_KEY_128_SIZE);
+        u8 tempKey[SE_KEY_128_SIZE];
+
+        se_aes_crypt_ecb(KEYSLOT_WORK, DECRYPT, tempKey, tempKeySource, SE_KEY_128_SIZE);
+
+        memcpy(GET_KEY(device), tempKey, SE_KEY_128_SIZE);
     }
 }
