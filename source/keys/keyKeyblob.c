@@ -40,5 +40,5 @@ void deriveKey_keyblob00() {
 
     se_aes_crypt_ecb(KEYSLOT_SECUREBOOT, DECRYPT, work, work, SE_KEY_128_SIZE);
 
-    memcpy(work, GET_KEY(keyblobKey00), SE_KEY_128_SIZE);
+    memcpy(GET_KEY(keyblobKey00), work, SE_KEY_128_SIZE);
 }
