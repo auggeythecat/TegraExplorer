@@ -60,10 +60,10 @@ void deriveKey_master00() {
         se_aes_unwrap_key(KEYSLOT_MASTER_KEK, KEYSLOT_MARIKO_KEK, marikoMasterKey00KEKSource);
     }
 
-    se_aes_unwrap_key(KEYSLOT_MASTER, KEYSLOT_MASTER_KEK, masterKey00Source);
 
     u8 masterKey00[SE_KEY_128_SIZE] = {};
-    se_aes_key_get(KEYSLOT_MASTER, masterKey00, SE_KEY_128_SIZE);
+
+    se_aes_crypt_ecb(KEYSLOT_MASTER_KEK, DECRYPT, masterKey00, masterKey00Source, SE_KEY_128_SIZE);
 
     memcpy(GET_KEY(master00), masterKey00, SE_KEY_128_SIZE);
 }
