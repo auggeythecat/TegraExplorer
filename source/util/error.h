@@ -309,9 +309,9 @@ typedef struct _teError_t {
 // Exception magic was found, but the type was not specified. Shouldn't be possible.
 
 #if TE_ERROR_LEVEL_0
-#define DRAW_ERROR(error) drawError(error, __LINE__, __PRETTY_FUNCTION__);
-#elif TE_ERROR_LEVEL_1
 #define DRAW_ERROR(error) drawError(error, 0, NULL);
+#elif TE_ERROR_LEVEL_1
+#define DRAW_ERROR(error) drawError(error, __LINE__, __PRETTY_FUNCTION__);
 #endif
 
 void drawError(teError_t error, u32 line, const char* function);
