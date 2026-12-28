@@ -42,7 +42,7 @@ VPATH += $(dir $(wildcard ./$(DECOMPDIR)/))
 OBJS  = start teExceptionHandlers setjump main heap hw_init
 
 # BDK/hardware
-OBJS += se bpmp clock fuse gpio i2c pinmux pmc mc minerva sdram uart timer bq24193 max7762x regulator_5v fan tmp451 irq
+OBJS += se tsec kfuse smmu bpmp ccplex clock fuse gpio i2c pinmux pmc mc minerva sdram uart timer bq24193 max7762x regulator_5v fan tmp451 irq
 
 # Menus and display
 OBJS += di vic gfx menu testMenu sdMenu
