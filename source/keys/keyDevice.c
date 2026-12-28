@@ -55,9 +55,13 @@ void deriveKey_console() {
         0x4F, 0x02, 0x5F, 0x0E, 0xB6, 0x6D, 0x11, 0x0E, 0xDC, 0x32, 0x7D, 0x41, 0x86, 0xC2, 0xF4, 0x78,
     };
 
+    u8 work[SE_KEY_128_SIZE];
+
     se_aes_key_set(KEYSLOT_WORK, GET_KEY(keyblobKey00), SE_KEY_128_SIZE);
 
-    se_aes_crypt_ecb(KEYSLOT_WORK, DECRYPT, GET_KEY(console), consoleKeySource, SE_KEY_128_SIZE);
+    se_aes_crypt_ecb(KEYSLOT_WORK, DECRYPT, work, consoleKeySource, SE_KEY_128_SIZE);
+
+    memcpy(GET_KEY(console), work, SE_KEY_128_SIZE);
 }
 
 void deriveKey_device() {
