@@ -308,7 +308,7 @@ typedef struct _teError_t {
 # define TE_EXCEPTION_UNKNOWN            TE_MAKE_ERROR(TE_EXCEPTION_MODULE, 7, COLOR_RED) // Module 255, Error code 7
 // Exception magic was found, but the type was not specified. Shouldn't be possible.
 
-#if TE_ERROR_LEVEL_1)
+#if TE_ERROR_LEVEL_0
 #define DRAW_ERROR(error) drawError(error, __LINE__, __PRETTY_FUNCTION__);
 #elif TE_ERROR_LEVEL_1
 #define DRAW_ERROR(error) drawError(error, 0, NULL);
