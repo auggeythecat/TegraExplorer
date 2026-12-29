@@ -109,7 +109,7 @@ clean:
 	@rm -rf $(BUILDDIR)
 	@rm -rf $(OUTPUTDIR)
 
-	@rm $(KEYGENDIR)/$(KEYGENBIN).h
+	@rm -f $(KEYGENDIR)/$(KEYGENBIN).h
 
 	@$(MAKE) --no-print-directory -C $(LDRDIR) $(MAKECMDGOALS) -$(MAKEFLAGS)
 
