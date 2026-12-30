@@ -23,13 +23,19 @@
 #define COLOR_FG COLOR_WHITE
 #define COLOR_BG COLOR_DARKER_GREY
 
-#define BITMAP_FONT 1
+#define USE_BITMAP_FONT 1
+
+#if USE_BITMAP_FONT
+# define BITMAP_FONT_FIGO1
+// # define BITMAP_FONT_IBMVGAMODIFIED
+
+# define BITMAP_FONT_SIZE 8
+
+#endif
+
 #define SDF_FONT 1
 
 #if SDF_FONT
-# undef BITMAP_FONT
-# define BITMAP_FONT 1
-
 # define SDF_BUFFER NYX_RES_ADDR
 # define SDF_PADDING 1
 #endif

@@ -20,12 +20,13 @@
 #define _GFX_H
 
 #include <utils/types.h>
-#include <memory_map.h>
 #include <stdarg.h>
 
 #include "colors.h"
 #include "../configuration.h"
 #include "../util/utils.h"
+
+#include "fonts/fontCommon.h"
 
 #define     EPRINTF(text         ) gfx_printf("%k"text"%k\n", COLOR_RED,          COLOR_DEFAULT)
 #define EPRINTFARGS(text, args...) gfx_printf("%k"text"%k\n", COLOR_RED,    args, COLOR_DEFAULT)
@@ -36,24 +37,11 @@
 #define SCREEN_WIDTH  1280
 #define SCREEN_HEIGHT 720
 
-#if BITMAP_FONT
-#define FONT_SIZE   8
-#endif
-
 #if SDF_FONT
-#define SDF_SIZE    (FONT_SIZE + (SDF_PADDING * 2))
-#define INNER_SIZE  (SDF_SIZE  - (SDF_PADDING * 2))
+#define SDF_SIZE    (BITMAP_FONT_SIZE + (SDF_PADDING * 2))
+#define INNER_SIZE  (SDF_SIZE         - (SDF_PADDING * 2))
 #define MAX_ATLASES (16 + 1)
-#endif
 
-#define NUM_CHARS   98
-
-#define GFX_CHAR_SPACE    0
-#define GFX_CHAR_FOLDER   127
-#define GFX_CHAR_FILE     128
-#define GFX_CHAR_CHARGING 129
-
-#if SDF_FONT
 typedef struct _sdfAtlas_t {
     u32 size;
     u8* data;
