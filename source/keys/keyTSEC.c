@@ -47,7 +47,7 @@ void deriveKey_TSEC() {
 
         // I don't quite understand why hekate does this yet, but I will add it just to be safe.
         if (retries >= 25) {
-            DRAW_ERROR(TE_ERROR_KEY_DERIVATION_ERISTA_KEYGEN_FAILED);
+            DRAW_ERROR(CRYPTOGRAPHY_ERISTA_KEYGEN_FAILED);
             return;
         }
     }

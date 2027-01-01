@@ -62,8 +62,8 @@ void launchPayload(const char* path) {
     u32 size = 0;
     void *buf = sd_file_read(path, &size);
 
-    E_SHOW_ERROR_UNLESS_THEN_GOTO(buf,            TE_ERROR_GENERAL_PAYLOAD_NOT_FOUND, out);
-    E_SHOW_ERROR_UNLESS_THEN_GOTO(size > 0x30000, TE_ERROR_GENERAL_PAYLOAD_TOO_LARGE, out);
+    E_SHOW_ERROR_UNLESS_THEN_GOTO(buf,            GENERAL_PAYLOAD_NOT_FOUND, out);
+    E_SHOW_ERROR_UNLESS_THEN_GOTO(size > 0x30000, GENERAL_PAYLOAD_TOO_LARGE, out);
 
     sd_end();
 

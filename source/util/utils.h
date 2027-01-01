@@ -61,6 +61,11 @@ u32 fuseReadBootROMRevision();
 #define TE_VALUE_TO_STRING(x) (#x)
 #define TE_MACRO_VALUE(x)     (TE_VALUE_TO_STRING(x))
 
+#define TE_TOKEN_PASTE_2_IMPL(a, b   ) a##b
+#define      TE_TOKEN_PASTE_2(a, b   ) TE_TOKEN_PASTE_2_IMPL(a, b   )
+#define TE_TOKEN_PASTE_3_IMPL(a, b, c) a##b##c
+#define      TE_TOKEN_PASTE_3(a, b, c) TE_TOKEN_PASTE_3_IMPL(a, b, c)
+
 #define TE_STATIC_ASSERT(x, error) (_Static_assert((x), error))
 
 #define TE_SIZE_OF(x)        (sizeof(x))

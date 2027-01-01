@@ -53,8 +53,8 @@ static void _displayInit() {
     vic_init();
     vic_set_surface(&vic_sfc);
 
-    E_SHOW_ERROR_UNLESS(vic_compose(),   TE_ERROR_GENERAL_VIC_TIMEOUT);
-    E_SHOW_ERROR_UNLESS(vic_wait_idle(), TE_ERROR_GENERAL_VIC_TIMEOUT);
+    E_SHOW_ERROR_UNLESS(vic_compose(),   GENERAL_VIC_TIMEOUT);
+    E_SHOW_ERROR_UNLESS(vic_wait_idle(), GENERAL_VIC_TIMEOUT);
 
     display_init_window_a_pitch_vic();
     gfxInitCtxt((u32 *)NYX_FB2_ADDRESS, SCREEN_WIDTH, SCREEN_HEIGHT, SCREEN_WIDTH);
@@ -102,12 +102,12 @@ static void _showErrors() {
     }
 
     switch (*(u32*)EXCEPTION_TYPE_ADDRESS) {
-    case  RST: DRAW_ERROR(TE_EXCEPTION_RESET);          break;
-    case UNDF: DRAW_ERROR(TE_EXCEPTION_UNDEFINED);      break;
-    case PABT: DRAW_ERROR(TE_EXCEPTION_PREFETCH_ABORT); break;
-    case DABT: DRAW_ERROR(TE_EXCEPTION_DATA_ABORT);     break;
-    case  WDT: DRAW_ERROR(TE_EXCEPTION_WATCHDOG);       break;
-    default  : DRAW_ERROR(TE_EXCEPTION_UNKNOWN);        break;
+    case  RST: DRAW_ERROR(EXCEPTION_RESET);          break;
+    case UNDF: DRAW_ERROR(EXCEPTION_UNDEFINED);      break;
+    case PABT: DRAW_ERROR(EXCEPTION_PREFETCH_ABORT); break;
+    case DABT: DRAW_ERROR(EXCEPTION_DATA_ABORT);     break;
+    case  WDT: DRAW_ERROR(EXCEPTION_WATCHDOG);       break;
+    default  : DRAW_ERROR(EXCEPTION_UNKNOWN);        break;
     }
 }
 
