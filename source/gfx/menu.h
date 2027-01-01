@@ -148,5 +148,6 @@ typedef struct _menuManager_t {
 void  popMenu();
 void pushMenu(menu_t m);
 void renderMenuTop();
+void menuManagerSetDirtyRender();
 
 #endif //_MENU_H

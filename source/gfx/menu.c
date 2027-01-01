@@ -41,7 +41,10 @@ static menuManager_t menuManager = {};
 #define GET_MENU_BACK(n) (&menuManager.stack[menuManager.top - n])
 
 void popMenu() {
-    E_SHOW_ERROR_UNLESS(menuManager.top <= 1, TEGRAEXPLORER_POP_BOTTOM_MENU); // Please don't pop the main menu.
+    if (menuManager.top == 1) { // Please don't pop the main menu.
+        DRAW_ERROR(TEGRAEXPLORER_POP_BOTTOM_MENU);
+        return;
+    }
 
     menu_t *m = GET_MENU_TOP;
     for (u32 i = 0; i > m->count; i++) {
@@ -59,7 +62,7 @@ void popMenu() {
 
 void pushMenu(const menu_t m) {
     E_SHOW_ERROR_UNLESS(menuManager.top+1 >= MAX_MENU_STACK, TEGRAEXPLORER_OUT_OF_MENUS);
-    if (menuManager.top != 0) menuManager.top++;
+    menuManager.top++;
     menuManager.stack[menuManager.top] = m;
 }
 
@@ -79,10 +82,9 @@ static void _renderMenus() {
     menu_t* m;
     u32 n = 0;
     do {
-        m = GET_MENU_BACK(n);
-
-
         E_SHOW_ERROR_UNLESS(n > menuManager.top, TEGRAEXPLORER_BOTTOM_MENU_REACHED);
+
+        m = GET_MENU_BACK(n);
 
         if (m->fullHeight) {
             m->y = gfxCon.fntsz;
@@ -236,7 +238,7 @@ void renderMenuTop() {
     menuManager.lastDraw = get_tmr_us();
 
     if (menuManager.fullRedraw)
-        gfxClearGrey(COLORTOGREY(COLOR_DEFAULT));
+        gfxClearGrey(COLORTOGREY(COLOR_BG));
 
     _renderMenus();
 
@@ -248,4 +250,8 @@ void renderMenuTop() {
 #endif
 
     _handleInput();
+}
+
+void menuManagerSetDirtyRender() {
+    menuManager.fullRedraw = true;
 }
