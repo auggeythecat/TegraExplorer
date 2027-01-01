@@ -360,8 +360,6 @@ void gfxVPrintF(const char *fmt, va_list ap) {
     if (!gfxConInitDone || gfxCon.mute)
         return;
 
-    u32 newLineConfig = 0;
-
     while (*fmt) {
         if (*fmt == '%') {
             fmt++;
@@ -385,16 +383,19 @@ void gfxVPrintF(const char *fmt, va_list ap) {
             case 's':
                 gfxPutS(va_arg(ap, char *));
                 break;
+            case 'S':
+                gfxPrintF(va_arg(ap, char *));
+                break;
             case 'd':
                 _gfxPutN(va_arg(ap, u32), 10, fill, fcnt);
                 break;
             case 'n':
                 gfxPutC('\n');
-                gfxCon.x = newLineConfig;
+                gfxCon.x = gfxCon.savedx;
                 break;
             case 'N':
-                newLineConfig = va_arg(ap, u32);
-                gfxCon.x = newLineConfig;
+                gfxCon.savedx = va_arg(ap, u32);
+                gfxCon.x = gfxCon.savedx;
                 break;
             case 'p':
             case 'P':
